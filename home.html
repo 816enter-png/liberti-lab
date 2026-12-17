@@ -23,10 +23,10 @@
   "email": "hello@liberti-lab.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "98 Forrest St",
+    "streetAddress": "888 Newark Ave",
     "addressLocality": "Jersey City",
     "addressRegion": "NJ",
-    "postalCode": "07304",
+    "postalCode": "07306",
     "addressCountry": "US"
   },
   "openingHoursSpecification": [{
@@ -157,7 +157,15 @@
   }
   .nav .book:hover { background: #3D2EF5; transform: translateY(-1px); }
   @media (max-width: 720px) {
-    .nav a:not(.book) { display: none; }
+    .nav a:not(.book):not(.printing) { display: none; }
+    .nav .printing { white-space: nowrap; }
+  }
+  @media (max-width: 475px) {
+    .top { padding-inline: 12px; gap: 8px; }
+    .brand img { height: 26px; }
+    .nav { gap: 10px; }
+    .nav a { font-size: 11px; letter-spacing: .06em; }
+    .nav .book { padding-inline: 9px; }
   }
 
   /* ===== Arrows ===== */
@@ -259,13 +267,15 @@
   <div class="cslide"><img src="images/lab-light.jpg" alt="Pair of 3D-printed LED light bars" data-label="Product Design" loading="lazy" style="object-position:50% 50%" /></div>
   <div class="cslide"><img src="images/lab-light-wall.jpg" alt="Wall-mounted 3D-printed LED light bar" data-label="Electronics Development" loading="lazy" style="object-position:50% 42%" /></div>
   <div class="cslide"><img src="images/lab-electronics.jpg" alt="Electronics workbench with PCBs and microcontrollers" data-label="Full Product Development" loading="lazy" style="object-position:50% 48%" /></div>
+  <div class="cslide"><img src="images/lab-brand-activation.jpg" alt="Large 3D-printed World Cup trophy displayed with the orange Aperol logo" data-label="Site Props and Brand Activations" loading="lazy" style="object-position:50% 50%" /></div>
 </div>
 
 <!-- Header -->
 <header class="top">
-  <a href="home.html" class="brand" aria-label="Liberti Lab home"><img src="images/lab-logo.svg" alt="Liberti Lab" /></a>
+  <a href="/" class="brand" aria-label="Liberti Lab home"><img src="images/lab-logo.svg" alt="Liberti Lab" /></a>
   <nav class="nav" aria-label="Main">
     <a href="/capabilities">What we do</a>
+    <a class="printing" href="/large-format-3d-printing">3D printing</a>
     <a href="/capabilities#contact">Contact</a>
     <a class="book" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
   </nav>
