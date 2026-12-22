@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://liberti-lab.com/</loc><lastmod>2026-10-20</lastmod></url>
-  <url><loc>https://liberti-lab.com/capabilities</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://liberti-lab.com/large-format-3d-printing</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://liberti-lab.com/custom-signs</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://liberti-lab.com/project-partemis</loc><lastmod>2026-10-20</lastmod></url>
+  <url><loc>https://liberti-lab.com/</loc></url>
+  <url><loc>https://liberti-lab.com/capabilities</loc></url>
+  <url><loc>https://liberti-lab.com/large-format-3d-printing</loc></url>
+  <url><loc>https://liberti-lab.com/custom-signs</loc></url>
+  <url><loc>https://liberti-lab.com/project-partemis</loc></url>
+  <url><loc>https://liberti-lab.com/partemis-quote</loc></url>
+  <url><loc>https://liberti-lab.com/product-prototyping</loc></url>
+  <url><loc>https://liberti-lab.com/liberti-lab</loc></url>
+  <url><loc>https://liberti-lab.com/privacy</loc></url>
+  <url><loc>https://liberti-lab.com/product-development</loc></url>
 </urlset>

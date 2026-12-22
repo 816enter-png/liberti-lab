@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cost Calculator — Liberti Lab</title>
-<meta name="description" content="3D printing cost calculator for Liberti Lab. Material, machine time, electricity, labor, failure premium, and markup — instant quote.">
+<title>Cost Calculator — LAB (Liberti Additive Build)</title>
+<meta name="description" content="3D printing cost calculator for LAB. Material, machine time, electricity, labor, failure premium, and markup — instant quote.">
 <link rel="canonical" href="https://liberti-lab.com/cost-calculator">
 <link rel="stylesheet" href="fonts/d-din.css">
 
@@ -543,7 +543,7 @@ footer {
 
 <nav>
   <div class="container nav-inner">
-    <a href="liberti-lab.html" class="nav-logo">LIBERTI LAB</a>
+    <a href="liberti-lab.html" class="nav-logo">LAB</a>
     <ul class="nav-links">
       <li><a href="liberti-lab.html">Studio</a></li>
       <li><a href="capabilities.html">Capabilities</a></li>
@@ -841,11 +841,11 @@ footer {
   </div>
 </div>
 
-<footer>Liberti Lab · 98 Forrest St · Jersey City NJ</footer>
+<footer>LAB · 888 Newark Ave · Jersey City NJ</footer>
 
 <script>
 /* ============================================================
-   LIBERTI LAB COST CALCULATOR — config & logic
+   LAB COST CALCULATOR — config & logic
    Edit PRICING_TIERS below to change quote markup options.
    ============================================================ */
 
@@ -1163,7 +1163,7 @@ function copyQuote() {
 function copyBreakdown() {
   const part = vs('partName') || 'Untitled part';
   const lines = [
-    `LIBERTI LAB — Print Quote`,
+    `LAB — Print Quote`,
     `Part: ${part}`,
     `Tier: ${activeTier.label} (+${Math.round(activeTier.markup * 100)}%)`,
     ``,
@@ -1228,7 +1228,7 @@ calc();
 
 // ===== PDF EXPORT =====
 /* ============================================================
-   PDF EXPORT — Liberti Lab Design System
+   PDF EXPORT — LAB Design System
    Aesthetic: Editorial-technical, Vignelli restraint.
    Colors: #210FEA blue, #0A0A0A black, grays, #B8B0E8 lavender.
    Font: jsPDF ships helvetica; DIN would need embedded TTF.
@@ -1321,7 +1321,7 @@ async function exportPDF() {
     doc.setFontSize(7);
     doc.setCharSpace(2);
     setText(C.lavender);
-    doc.text('LIBERTI LAB   ·   98 FORREST ST, JERSEY CITY NJ 07304', M, H - 11);
+    doc.text('LAB   ·   888 NEWARK AVE, JERSEY CITY NJ 07306', M, H - 11);
     doc.text(`PAGE ${pageNum} / ${totalPages}   ·   LIBERTI-LAB.COM`, W - M, H - 11, { align: 'right' });
     doc.setCharSpace(0);
   }
@@ -1367,7 +1367,7 @@ async function exportPDF() {
   eyebrow('PREPARED BY',   M + 180,  metaY, C.lavender);
   eyebrow('DOCUMENT TYPE', M + 360,  metaY, C.lavender);
   bodyText(dateStr,    M,        metaY + 18, C.white, 11);
-  bodyText('LIBERTI LAB · G LACORTE', M + 180, metaY + 18, C.white, 11);
+  bodyText('LAB · G LACORTE', M + 180, metaY + 18, C.white, 11);
   bodyText('PRINT QUOTE',          M + 360, metaY + 18, C.white, 11);
 
   // ============================================================
@@ -1791,7 +1791,7 @@ document.getElementById('lightAngle').addEventListener('input', (e) => {
 });
 
 // Auto-fill weight from STL volume × material density
-// Assumes typical Liberti Lab settings: 15% infill, 12% solid shell of bbox volume.
+// Assumes typical LAB settings: 15% infill, 12% solid shell of bbox volume.
 const DEFAULT_INFILL = 0.15;
 const DEFAULT_SHELL  = 0.12;
 document.getElementById('autoFillBtn').addEventListener('click', () => {

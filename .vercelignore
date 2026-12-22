@@ -1,0 +1,6 @@
+HANDOFF*.md
+scripts/
+process photos/
+.claude/
+*.log
+.env*

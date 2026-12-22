@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partemis Quote — LAB (Liberti Additive Build)</title>
+<meta name="description" content="Instant estimate for large-format 3D printing on Partemis 01: upload an STL up to 800 × 800 × 1000 mm. Also available to AI agents over MCP.">
+<link rel="canonical" href="https://liberti-lab.com/partemis-quote">
+<meta property="og:title" content="Partemis Quote — instant large-format print estimates">
+<meta property="og:description" content="Upload an STL, get a price range in seconds. Single-piece parts up to 800 × 800 × 1000 mm, printed in Jersey City.">
+<style>
+@font-face { font-family:'D-DIN'; src:url('fonts/d-din-400.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'D-DIN'; src:url('fonts/d-din-700.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+
+:root {
+  --fg:#0A0A0A; --bg:#FFFFFF;
+  --grey-1:#757575; --grey-2:#949494;
+  --stroke:#DFDFDF; --area:#F3F3F3; --accent:#210FEA; --accent-ink:#210FEA;
+  --ff:'D-DIN',Arial,sans-serif;
+  --t-hero: clamp(40px, 7.4vw, 96px);
+  --t-lead: clamp(22px, 2.6vw, 32px);
+  --t-body: clamp(17px, 1.5vw, 21px);
+  --t-small:17px;
+  --t-meta: 15px;
+  --gutter:24px;
+  --pad: clamp(24px, 4vw, 56px);
+  --read: max(24px, calc((100% - min(820px, 92vw)) / 2));
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fg:#F2F2F2; --bg:#0A0A0A;
+  --grey-1:#9A9A9A; --grey-2:#828282;
+  --stroke:rgba(255,255,255,0.16); --area:#161616;
+  --accent:#210FEA; --accent-ink:#8678FF;
+}
+body { transition: background-color .25s ease, color .25s ease; }
+[data-theme="dark"] .top { background: rgba(10,10,10,0.62); border-bottom-color: rgba(255,255,255,0.14); }
+[data-theme="dark"] .brand img { filter: brightness(0) invert(1); }
+
+.menu-btn { display:none; background:none; border:0; padding:0; cursor:pointer; color:var(--fg); width:34px; height:34px; place-items:center; }
+.menu-btn svg { width:20px; height:20px; display:block; }
+.menu-btn .i-close { display:none; }
+.menu-btn[aria-expanded="true"] .i-open { display:none; }
+.menu-btn[aria-expanded="true"] .i-close { display:block; }
+.mobile-menu { display:none; }
+@media (max-width:760px) {
+  .menu-btn { display:grid; }
+  .mobile-menu:not([hidden]) { display:flex; }
+  .mobile-menu { position:absolute; top:100%; left:0; right:0; flex-direction:column; background:var(--bg); border-bottom:1px solid var(--stroke); padding:0 var(--pad) 14px; }
+  .mobile-menu a { font-size:var(--t-body); color:var(--fg); text-decoration:none; padding:16px 0; border-top:1px solid var(--stroke); }
+}
+.theme { background:none; border:0; padding:0; cursor:pointer; color:var(--fg); width:34px; height:34px; display:grid; place-items:center; transition:color .2s; }
+.theme:hover { color:var(--accent-ink); }
+.theme svg { width:18px; height:18px; display:block; }
+.theme .i-sun { display:none; }
+[data-theme="dark"] .theme .i-moon { display:none; }
+[data-theme="dark"] .theme .i-sun { display:block; }
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:var(--ff); font-weight:400; font-size:var(--t-body); line-height:1.5; color:var(--fg); background:var(--bg); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+a { color:inherit; text-decoration:none; }
+.wrap { padding-left:var(--pad); padding-right:var(--pad); }
+.read { padding-left:var(--read); padding-right:var(--read); }
+
+.top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px var(--pad); background:rgba(255,255,255,0.62); backdrop-filter:blur(14px) saturate(180%); -webkit-backdrop-filter:blur(14px) saturate(180%); border-bottom:1px solid rgba(10,10,10,0.08); }
+.brand img { height:34px; width:auto; display:block; }
+.nav { display:flex; align-items:center; gap:clamp(18px,2.2vw,36px); }
+.nav a { font-size:var(--t-small); transition:color .2s; }
+.nav a:hover { color:var(--accent-ink); }
+.nav a.book { font-size:var(--t-meta); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--accent); padding:11px 18px; white-space:nowrap; transition:background .2s; }
+.nav a.book:hover { background:#3D2EF5; color:#fff; }
+@media (max-width:760px){ .nav a:not(.book){ display:none; } }
+section[id] { scroll-margin-top:104px; }
+
+.titleblock { padding-top:clamp(48px,7vw,104px); padding-bottom:clamp(24px,3vw,40px); }
+.titleblock h1 { font-size:var(--t-hero); font-weight:400; line-height:1.0; letter-spacing:-0.02em; }
+.titleblock .tag { font-size:var(--t-lead); color:var(--grey-1); line-height:1.3; max-width:38ch; margin-top:clamp(18px,2.4vw,30px); }
+
+/* ===== Quote tool ===== */
+.tool { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); padding-top:clamp(24px,3vw,40px); padding-bottom:clamp(48px,6vw,88px); }
+@media (max-width:860px){ .tool { grid-template-columns:1fr; } }
+.label { font-size:var(--t-meta); color:var(--grey-1); margin-bottom:10px; display:block; }
+
+.drop { display:grid; place-items:center; text-align:center; gap:10px; min-height:220px; padding:32px 20px; border:1px dashed var(--grey-2); background:var(--area); cursor:pointer; transition:border-color .2s, background .2s; }
+.drop:hover, .drop.over { border-color:var(--accent-ink); }
+.drop:focus-within { outline:2px solid var(--accent-ink); outline-offset:2px; }
+.drop svg { width:30px; height:30px; color:var(--grey-1); }
+.drop strong { font-weight:400; font-size:var(--t-body); }
+.drop span { font-size:var(--t-meta); color:var(--grey-1); }
+.drop input { position:absolute; width:1px; height:1px; opacity:0; }
+
+.opts { margin-top:28px; display:grid; gap:18px; }
+.opts select, .opts input { width:100%; font:inherit; font-size:var(--t-small); color:var(--fg); background:var(--bg); border:1px solid var(--stroke); padding:12px 14px; border-radius:0; }
+.opts select:focus, .opts input:focus { outline:2px solid var(--accent-ink); outline-offset:0; }
+.row2 { display:grid; grid-template-columns:2fr 1fr; gap:14px; }
+
+.result { border-top:1px solid var(--fg); }
+.price { font-size:var(--t-hero); line-height:1; letter-spacing:-0.02em; padding:28px 0 8px; }
+.price small { font-size:var(--t-lead); color:var(--grey-1); letter-spacing:0; }
+.status { font-size:var(--t-small); color:var(--grey-1); min-height:1.5em; }
+.status.bad { color:var(--fg); }
+.status.bad::before { content:'✕  '; }
+.status.good::before { content:'✓  '; }
+.s-list { margin-top:20px; border-top:1px solid var(--stroke); }
+.s-row { display:flex; justify-content:space-between; gap:24px; padding:14px 0; border-bottom:1px solid var(--stroke); font-size:var(--t-small); }
+.s-row .k { color:var(--grey-1); }
+.cta { display:inline-block; margin-top:28px; font-size:var(--t-meta); font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--accent); padding:16px 22px; border:0; cursor:pointer; transition:background .2s; }
+.cta:hover { background:#3D2EF5; }
+.cta[aria-disabled="true"] { background:var(--grey-2); pointer-events:none; }
+.fine { font-size:var(--t-meta); color:var(--grey-2); margin-top:16px; max-width:52ch; }
+
+/* ===== Agents ===== */
+.sec { padding-top:clamp(40px,5vw,72px); padding-bottom:clamp(40px,5vw,72px); border-top:1px solid var(--stroke); }
+.sec h2 { font-size:var(--t-body); font-weight:400; color:var(--grey-1); margin-bottom:1em; }
+.sec p { max-width:66ch; }
+.sec p + p { margin-top:1.1em; }
+pre { margin-top:1.2em; background:var(--area); padding:18px 20px; overflow-x:auto; font-family:ui-monospace,Consolas,monospace; font-size:14px; line-height:1.55; }
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; }
+
+.pager { display:flex; flex-wrap:wrap; gap:16px 32px; padding:clamp(48px,6vw,88px) var(--pad); border-top:1px solid var(--stroke); font-size:var(--t-body); }
+.pager a { border-bottom:1px solid var(--stroke); padding-bottom:3px; transition:color .2s,border-color .2s; }
+.pager a:hover { color:var(--accent-ink); border-color:var(--accent-ink); }
+.foot { display:flex; flex-wrap:wrap; gap:10px 32px; padding:40px var(--pad) 56px; font-size:var(--t-meta); color:var(--grey-1); border-top:1px solid var(--stroke); }
+.foot a:hover { color:var(--accent-ink); }
+@media(max-width: 600px) {
+ .tool > *, .opts > *, .row2 > * {min-width:0}
+ .row2 {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .tool input,.tool select {max-width:100%}
+ .tool,.sec {overflow-wrap:anywhere}
+ .top {padding-inline:12px}
+ .nav {gap:6px}
+ .brand img {height:26px}
+}
+</style>
+<script>
+(function () {
+  var root = document.documentElement, KEY = 'll-theme', saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(d) {
+    root.setAttribute('data-theme', d ? 'dark' : 'light');
+    var b = document.getElementById('theme');
+    if (b) { b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); }
+  }
+  apply(dark);
+  document.addEventListener('DOMContentLoaded', function () { apply(root.getAttribute('data-theme') === 'dark'); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#theme');
+    if (!b) return;
+    var d = root.getAttribute('data-theme') !== 'dark';
+    apply(d);
+    try { localStorage.setItem(KEY, d ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script src="partemis-pricing.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a href="/" class="brand" aria-label="LAB home"><img src="images/lab-logo.svg" alt="LAB" /></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/capabilities#work">Work</a>
+    <a href="/capabilities#capabilities">Capabilities</a>
+    <a href="/project-partemis">Partemis 01</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+    <a class="book" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="/capabilities#capabilities">Capabilities</a>
+    <a href="/capabilities#work">Work</a>
+    <a href="/project-partemis">Partemis 01</a>
+  </div>
+</header>
+
+<main>
+  <div class="titleblock wrap">
+    <h1>Partemis Quote</h1>
+    <p class="tag">Upload an STL and get a price range in seconds. Single-piece parts up to 800 × 800 × 1000 mm.</p>
+  </div>
+
+  <section class="tool wrap" id="quote" aria-label="Instant quote">
+    <div>
+      <label class="drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V4m-5 5l5-5 5 5M4 20h16"/></svg>
+        <strong id="dropTitle">Drop an STL here, or choose a file</strong>
+        <span id="dropMeta">Millimetres. Your file stays in your browser.</span>
+        <input type="file" id="file" accept=".stl">
+      </label>
+
+      <div class="opts">
+        <div>
+          <label class="label" for="material">Material</label>
+          <select id="material"></select>
+        </div>
+        <div class="row2">
+          <div>
+            <label class="label" for="fill">Fill</label>
+            <select id="fill"></select>
+          </div>
+          <div>
+            <label class="label" for="qty">Quantity</label>
+            <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="price" id="price">$—</div>
+      <p class="status" id="status">Upload a part to see an estimate.</p>
+      <div class="s-list">
+        <div class="s-row"><span class="k">Part size</span><span id="oDims">—</span></div>
+        <div class="s-row"><span class="k">Fits Partemis 01</span><span id="oFit">—</span></div>
+        <div class="s-row"><span class="k">Estimated weight</span><span id="oMass">—</span></div>
+        <div class="s-row"><span class="k">Estimated print time</span><span id="oHours">—</span></div>
+        <div class="s-row"><span class="k">Midpoint estimate</span><span id="oMid">—</span></div>
+      </div>
+      <a class="cta" id="cta" href="mailto:hello@liberti-lab.com" aria-disabled="true">Request this print</a>
+      <p class="fine">Estimate only, plus shipping and any applicable tax. We review every file and confirm the final price and lead time by email before anything is printed. Nothing is charged until you approve.</p>
+    </div>
+  </section>
+
+  <section class="sec read" id="agents">
+    <h2>For AI agents</h2>
+    <p>Partemis Quote is also open to AI agents. An agent that can design a part can check whether it fits, get an estimate, and draft a print request for you to send. Agents can't start a print: every job is reviewed and confirmed by a person.</p>
+    <p>Add the MCP server to Claude, ChatGPT, Codex, Cursor or any MCP client:</p>
+<pre>https://liberti-lab.com/api/mcp</pre>
+    <p>Tools: <code>partemis_specs</code>, <code>partemis_quote</code>, <code>partemis_request_print</code>. Or call the REST endpoint directly:</p>
+<pre>curl -X POST https://liberti-lab.com/api/quote \
+  -H "Content-Type: application/json" \
+  -d '{"dims_mm":[600,400,900],"volume_cm3":4200,"material":"PETG"}'</pre>
+  </section>
+</main>
+
+<div class="pager">
+  <a href="/project-partemis">← Partemis 01</a>
+  <a href="mailto:hello@liberti-lab.com?subject=Large-format%20project%20%E2%80%94%20liberti-lab.com">Need it split or finished? Ask us →</a>
+</div>
+
+<div class="foot">
+  <span>© 2026 LAB</span>
+  <a href="/privacy" style="color:inherit">Privacy</a>
+  <span>888 Newark Ave, Jersey City, NJ</span>
+  <span><a href="tel:+15512336933">551-233-6933</a></span>
+  <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+</div>
+
+<script>
+(function () {
+  var P = window.PartemisPricing, C = P.CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+  var geo = null, fileName = '';
+
+  // options from the shared config
+  Object.keys(C.materials).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = C.materials[k].label;
+    if (k === C.default_material) o.selected = true; $('material').appendChild(o);
+  });
+  Object.keys(C.fills).forEach(function (k) {
+    var o = document.createElement('option'); o.value = k; o.textContent = C.fills[k].label;
+    if (k === C.default_fill) o.selected = true; $('fill').appendChild(o);
+  });
+
+  function money(n) { return '$' + n.toLocaleString('en-US'); }
+
+  function render() {
+    if (!geo) return;
+    var q = P.quote({
+      dims_mm: geo.dims_mm, volume_cm3: geo.volume_cm3, surface_area_cm2: geo.surface_area_cm2,
+      material: $('material').value, fill: $('fill').value, quantity: $('qty').value,
+    });
+    var d = q.part_dims_mm;
+    $('oDims').textContent = d[0] + ' × ' + d[1] + ' × ' + d[2] + ' mm';
+    $('oFit').textContent = q.fits_build_volume ? 'Yes' : 'No: too large';
+    $('oMass').textContent = q.estimated_mass_kg + ' kg' + (q.quantity > 1 ? ' each' : '');
+    $('oHours').textContent = q.estimated_print_hours + ' h' + (q.quantity > 1 ? ' each' : '');
+    $('oMid').textContent = money(q.estimate_usd) + (q.minimum_order_applied ? ' (minimum order)' : '');
+
+    var st = $('status'), cta = $('cta');
+    if (q.fits_build_volume) {
+      $('price').innerHTML = money(q.estimate_range_usd[0]) + '<small> to </small>' + money(q.estimate_range_usd[1]);
+      st.className = 'status good'; st.textContent = 'Fits in one piece on Partemis 01.';
+    } else {
+      $('price').textContent = 'Manual quote';
+      st.className = 'status bad'; st.textContent = 'Larger than 800 × 800 × 1000 mm. We can print it in sections.';
+    }
+
+    var body = [
+      'Partemis 01 print request', '',
+      'File: ' + fileName,
+      'Size: ' + d.join(' x ') + ' mm',
+      'Material: ' + q.material + ' / ' + C.fills[q.fill].label,
+      'Quantity: ' + q.quantity,
+      q.fits_build_volume ? 'Online estimate: ' + money(q.estimate_range_usd[0]) + ' - ' + money(q.estimate_range_usd[1]) : 'Needs a manual quote (oversize)',
+      '', 'Deadline:', 'Finish / color:', 'Notes:', '',
+      '(Please attach the STL to this email.)'
+    ].join('\n');
+    cta.href = 'mailto:hello@liberti-lab.com?subject=' + encodeURIComponent('Partemis 01 print request - ' + fileName) + '&body=' + encodeURIComponent(body);
+    cta.setAttribute('aria-disabled', 'false');
+  }
+
+  function load(file) {
+    if (!file) return;
+    if (!/\.stl$/i.test(file.name)) { fail('Please choose an .stl file.'); return; }
+    fileName = file.name;
+    $('dropTitle').textContent = file.name;
+    $('dropMeta').textContent = 'Reading…';
+    file.arrayBuffer().then(function (buf) {
+      try {
+        geo = P.parseSTL(buf);
+        $('dropMeta').textContent = geo.triangles.toLocaleString('en-US') + ' triangles · ' + (Math.round(geo.volume_cm3 * 10) / 10).toLocaleString('en-US') + ' cm³ · choose another file';
+        render();
+      } catch (e) { fail(e.message); }
+    });
+  }
+  function fail(msg) {
+    geo = null; $('dropMeta').textContent = msg;
+    $('price').textContent = '$—'; $('status').className = 'status bad'; $('status').textContent = msg;
+    $('cta').setAttribute('aria-disabled', 'true');
+  }
+
+  $('file').addEventListener('change', function (e) { load(e.target.files[0]); });
+  ['material', 'fill', 'qty'].forEach(function (id) { $(id).addEventListener('input', render); });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { load(e.dataTransfer.files[0]); });
+})();
+
+// Mobile menu
+(function () {
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('mobileMenu');
+  if (!btn || !panel) return;
+  function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); panel.hidden = !open; }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(btn.getAttribute('aria-expanded') !== 'true'); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
+</body>
+</html>

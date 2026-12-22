@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapid Prototyping Services for NJ &amp; NYC | LAB</title>
+<meta property="og:image" content="https://liberti-lab.com/images/lab-figure-parts-greypetg-blur.webp">
+<meta property="og:url" content="https://liberti-lab.com/product-prototyping">
+<meta name="description" content="Get a free quote for rapid prototyping in Jersey City. Send a sketch, STEP, STL or 3MF file. PETG and TPU parts, US shipping and local pickup by appointment.">
+<link rel="canonical" href="https://liberti-lab.com/product-prototyping">
+<meta property="og:title" content="Rapid Prototyping Services for NJ &amp; NYC | LAB">
+<meta property="og:description" content="Get a free quote for rapid prototyping in Jersey City. Send a sketch, STEP, STL or 3MF file. PETG and TPU parts, US shipping and local pickup by appointment.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://liberti-lab.com/#business",
+  "name": "LAB",
+  "alternateName": "Liberti Additive Build",
+  "description": "Industrial design, product development, rapid prototyping and large-format 3D printing in Jersey City, NJ, serving New Jersey and New York City.",
+  "url": "https://liberti-lab.com/",
+  "logo": "https://liberti-lab.com/images/lab-logo.png",
+  "image": "https://liberti-lab.com/images/lab-studio.jpg",
+  "telephone": "+1-551-233-6933",
+  "email": "hello@liberti-lab.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "888 Newark Ave",
+    "addressLocality": "Jersey City",
+    "addressRegion": "NJ",
+    "postalCode": "07306",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  ],
+  "areaServed": [
+    {
+      "@type": "State",
+      "name": "New Jersey"
+    },
+    {
+      "@type": "City",
+      "name": "New York City"
+    }
+  ],
+  "knowsAbout": [
+    "3D printing",
+    "Large-format FDM",
+    "Rapid prototyping",
+    "CAD modeling",
+    "Product design",
+    "Custom signage"
+  ]
+}
+</script>
+
+
+
+<style>
+#questions h3 { margin: 32px 0 12px; font-size: 22px; line-height: 1.3; }
+#questions p { max-width: 72ch; line-height: 1.6; }
+/* ===== D-DIN, self-hosted (SIL OFL) ===== */
+@font-face {
+  font-family: 'D-DIN';
+  src: url('fonts/d-din-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DIN';
+  src: url('fonts/d-din-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ===== Tokens — 7 colours, mirroring Snøhetta's restraint ===== */
+:root {
+  --fg:      #0A0A0A;   /* all primary text */
+  --bg:      #FFFFFF;
+  --grey-1:  #757575;   /* secondary: taglines, meta, year */
+  --grey-2:  #949494;   /* tertiary */
+  --stroke:  #DFDFDF;   /* hairline rules — replaces every box */
+  --area:    #F3F3F3;   /* tinted panel */
+  --accent:  #210FEA;   /* cobalt — used rarely, like Snøhetta's green */
+  --accent-ink: #210FEA; /* accent used as TEXT (hover) */
+
+  --ff: 'D-DIN',  Arial, sans-serif;
+
+  /* type scale */
+  --t-hero:  clamp(40px, 7.0vw, 92px);
+  --t-open:  clamp(30px, 4.2vw, 56px);
+  --t-large: clamp(26px, 3.2vw, 44px);
+  --t-lead:  clamp(21px, 2.3vw, 30px);
+  --t-body:  clamp(17px, 1.5vw, 21px);
+  --t-small: 17px;
+  --t-meta:  15px;
+
+  /* grid */
+  --gutter: 24px;
+  /* side margin = the landing page's header rule, so nav and content line up
+     across pages. No column cap: a cap left ~330px dead margins at 2670px.
+     Reading measures are held by per-element ch max-widths, as Snohetta does. */
+  --pad: clamp(24px, 4vw, 56px);
+}
+
+/* ===== Dark mode — the same seven tokens, inverted ===== */
+:root { color-scheme: light; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fg:      #F2F2F2;
+  --bg:      #0A0A0A;
+  --grey-1:  #9A9A9A;            /* lifted so it still reads on black */
+  --grey-2:  #828282;
+  --stroke:  rgba(255,255,255,0.16);
+  --area:    #161616;
+  --accent:  #210FEA;            /* same cobalt as light mode — white on it = 9.05:1 */
+  --accent-ink: #8678FF;         /* accent as text on black = 5.79:1 */
+}
+body { transition: background-color .25s ease, color .25s ease; }
+[data-theme="dark"] .top { background: rgba(10,10,10,0.62); border-bottom-color: rgba(255,255,255,0.14); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme="dark"] .top { background: rgba(10,10,10,0.94); }
+}
+/* the logo is dark artwork — knock it out to white on black */
+[data-theme="dark"] .brand img { filter: brightness(0) invert(1); }
+
+/* ===== Mobile menu — the inline links are hidden under 760px ===== */
+.menu-btn {
+  display: none; background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--fg); width: 34px; height: 34px; place-items: center;
+}
+.menu-btn svg { width: 20px; height: 20px; display: block; }
+.menu-btn .i-close { display: none; }
+.menu-btn[aria-expanded="true"] .i-open  { display: none; }
+.menu-btn[aria-expanded="true"] .i-close { display: block; }
+.mobile-menu { display: none; }
+@media (max-width: 760px) {
+  .menu-btn { display: grid; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu:not([hidden]) { display: flex; }
+  .mobile-menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 1px solid var(--stroke);
+    padding: 0 var(--pad) 14px;
+  }
+  .mobile-menu a {
+    font-size: var(--t-body); color: var(--fg); text-decoration: none;
+    padding: 16px 0; border-top: 1px solid var(--stroke);
+  }
+  .mobile-menu a:active { color: var(--accent-ink); }
+}
+
+/* toggle button */
+.theme {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--fg); width: 34px; height: 34px;
+  display: grid; place-items: center;
+  transition: color .2s;
+}
+.theme:hover { color: var(--accent-ink); }
+.theme svg { width: 18px; height: 18px; display: block; }
+.theme .i-sun { display: none; }
+[data-theme="dark"] .theme .i-moon { display: none; }
+[data-theme="dark"] .theme .i-sun  { display: block; }
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff);
+  font-weight: 400;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ===== Header — sentence case, no bar, no frost ===== */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  padding: 22px var(--pad);
+  background: rgba(255,255,255,0.62);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+}
+/* if the browser can't blur the backdrop, fall back to near-opaque so text stays legible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top { background: rgba(255,255,255,0.94); }
+}
+.brand img { height: 34px; width: auto; }
+.nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); }
+.nav a { font-size: var(--t-small); color: var(--fg); transition: color .2s; }
+.nav a:hover { color: var(--accent-ink); }
+/* the one uppercase element besides the logo */
+.nav a.book {
+  font-size: var(--t-meta); font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: var(--accent);
+  padding: 11px 18px; white-space: nowrap;
+  transition: background .2s;
+}
+.nav a.book:hover { background: #3D2EF5; }
+@media (max-width: 760px) { .nav a:not(.book) { display: none; } }
+
+/* anchor targets must clear the sticky header, or the section heading
+   lands underneath it when you follow a nav link */
+section[id], span[id] { scroll-margin-top: 104px; }
+
+/* ===== Section rhythm — whitespace, not boxes ===== */
+section { padding: clamp(64px, 9vw, 132px) 0; border-top: 1px solid var(--stroke); }
+section:first-of-type { border-top: 0; }
+.eyebrow {
+  font-size: var(--t-meta);
+  color: var(--grey-1);
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+/* ===== Hero ===== */
+.hero { padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(48px, 7vw, 96px); }
+.hero h1 {
+  font-size: var(--t-hero);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 19ch;
+}
+.hero .sub {
+  font-size: var(--t-lead);
+  color: var(--grey-1);
+  line-height: 1.38;
+  max-width: 46ch;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: clamp(32px, 4vw, 52px); }
+.link-arrow { font-size: var(--t-body); border-bottom: 1px solid var(--stroke); padding-bottom: 3px; transition: border-color .2s, color .2s; }
+.link-arrow:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+
+/* facts — hairline row, no border box */
+.facts {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-top: 28px;
+  border-top: 1px solid var(--stroke);
+}
+@media (max-width: 720px) { .facts { grid-template-columns: 1fr; gap: 28px; } }
+.fact-value { font-size: var(--t-lead); line-height: 1.15; }
+.fact-label { font-size: var(--t-small); color: var(--grey-1); margin-top: 8px; max-width: 30ch; }
+
+/* ===== Work index — image + 4 lines, hierarchy by colour only ===== */
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 72px) var(--gutter); }
+@media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } }
+.work-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.work-item .t { font-size: var(--t-body); margin-top: 18px; }
+.work-item .m { font-size: var(--t-body); color: var(--grey-1); }
+.work-item:hover .t { color: var(--accent-ink); }
+
+/* ===== What we do — numbered editorial rows ===== */
+.do-row {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px var(--gutter);
+  padding: clamp(28px, 3.4vw, 44px) 0;
+  border-top: 1px solid var(--stroke);
+}
+.do-row:last-child { border-bottom: 1px solid var(--stroke); }
+@media (max-width: 860px) { .do-row { grid-template-columns: 48px 1fr; } .do-row .desc { grid-column: 2; } }
+.do-num { font-size: var(--t-meta); color: var(--grey-2); padding-top: .5em; }
+.do-title { font-size: var(--t-large); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.do-desc { font-size: var(--t-body); color: var(--grey-1); max-width: 46ch; }
+.do-specs { font-size: var(--t-small); color: var(--grey-2); margin-top: 14px; }
+
+/* ===== Capabilities: the machine, then the specs ===== */
+.machine {
+  display: grid;
+  /* shots grow with the page; capped by viewport HEIGHT (each 3:4 shot is
+     then <= ~80vh tall) so the pair always fits on screen on wide displays */
+  grid-template-columns: minmax(0, min(58%, 120vh)) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px); align-items: center;
+  margin-bottom: clamp(44px, 6vw, 80px);
+}
+@media (max-width: 860px) { .machine { grid-template-columns: 1fr; } }
+/* the machine, then the proof of what it puts down */
+.machine-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.machine-shots figure { margin: 0; }
+.machine figure img {
+  width: 100%;
+  /* one shared ratio so the pair bottoms out level. 3/4 is native for the
+     calipers (960x1280); the machine shot (1047x1503) gives up 7% of its
+     height, biased off the BOTTOM so the print head stays in frame. */
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.machine-shots figure:first-child img { object-position: 50% 18%; }
+@media (max-width: 460px) { .machine-shots { grid-template-columns: 1fr; gap: 20px; } }
+/* text block only - .machine-shots is a div too and must not be clamped */
+.machine > div:not(.machine-shots) { max-width: 56ch; }
+.machine-name { font-size: var(--t-large); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.machine-desc { font-size: var(--t-body); color: var(--grey-1); max-width: 44ch; margin-top: 14px; }
+.machine-specs { font-size: var(--t-small); color: var(--grey-2); margin-top: 14px; }
+
+/* ===== Capabilities — hairline table, no frame ===== */
+.cap { width: 100%; border-collapse: collapse; }
+.cap th, .cap td {
+  text-align: left; vertical-align: top;
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--stroke);
+  font-weight: 400; font-size: var(--t-small);
+}
+.cap thead th { color: var(--grey-1); font-size: var(--t-meta); padding-bottom: 14px; }
+.cap tbody th { color: var(--grey-1); width: 26%; }
+.cap-scroll { overflow-x: auto; }
+@media (max-width: 680px) { .cap { min-width: 560px; } }
+
+/* ===== Materials — two groups, hairline rows, no chips ===== */
+.mat-group {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 24px; padding: 18px 0;
+  border-top: 1px solid var(--stroke);
+}
+.mat-group:last-of-type { border-bottom: 1px solid var(--stroke); }
+@media (max-width: 680px) { .mat-group { grid-template-columns: 1fr; } }
+.mat-label { font-size: var(--t-small); color: var(--grey-1); }
+.mats { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: var(--t-body); }
+.mats span { color: var(--fg); }
+.mats em { font-style: normal; color: var(--grey-2); }
+
+/* ===== Studio ===== */
+.studio { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+.studio p + p { margin-top: 1.1em; }
+.studio .body {
+  /* same 1.5vw slope as --t-body, but a higher ceiling: at 21px the copy
+     sat in a third of its column on wide displays */
+  font-size: clamp(17px, 1.5vw, 40px); line-height: 1.4;
+  color: var(--grey-1); max-width: 52ch;
+}
+.studio figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.caption { font-size: var(--t-meta); color: var(--grey-2); margin-top: 10px; }
+
+/* ===== Contact ===== */
+.contact h2 { font-size: var(--t-open); font-weight: 400; line-height: 1.08; letter-spacing: -0.015em; max-width: 16ch; }
+.contact-rows { margin-top: clamp(36px, 5vw, 64px); }
+.c-row {
+  display: flex; flex-wrap: wrap; gap: 6px 24px;
+  padding: 18px 0; border-top: 1px solid var(--stroke);
+  font-size: var(--t-body);
+}
+.c-row:last-child { border-bottom: 1px solid var(--stroke); }
+.c-row .k { color: var(--grey-1); min-width: 120px; }
+.c-row a:hover { color: var(--accent-ink); }
+
+/* ===== Footer ===== */
+.foot {
+  display: flex; flex-wrap: wrap; gap: 10px 32px;
+  padding: 40px var(--pad) 56px;
+  font-size: var(--t-meta); color: var(--grey-1);
+  border-top: 1px solid var(--stroke);
+}
+.foot a:hover { color: var(--accent-ink); }
+</style>
+<script>
+// Theme: set before paint so there's no flash. Honours the OS setting until the
+// visitor chooses, then remembers their choice.
+(function () {
+  var root = document.documentElement, KEY = 'll-theme', saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var dark = saved ? saved === 'dark'
+                   : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(d) {
+    root.setAttribute('data-theme', d ? 'dark' : 'light');
+    var b = document.getElementById('theme');
+    if (b) {
+      b.setAttribute('aria-pressed', d ? 'true' : 'false');
+      b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  apply(dark);
+  document.addEventListener('DOMContentLoaded', function () { apply(root.getAttribute('data-theme') === 'dark'); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#theme');
+    if (!b) return;
+    var d = root.getAttribute('data-theme') !== 'dark';
+    apply(d);
+    try { localStorage.setItem(KEY, d ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+</script>
+<!-- Vercel Web Analytics + Speed Insights -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://liberti-lab.com/product-prototyping#service",
+  "url": "https://liberti-lab.com/product-prototyping",
+  "name": "Rapid prototyping and small-run production",
+  "serviceType": "Rapid prototyping and small-run production",
+  "provider": {
+    "@id": "https://liberti-lab.com/#business"
+  },
+  "areaServed": [
+    "New Jersey",
+    "New York City"
+  ],
+  "description": "Get a free quote for rapid prototyping in Jersey City. Send a sketch, STEP, STL or 3MF file. PETG and TPU parts, US shipping and local pickup by appointment."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "I designed something with AI. Can you make it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Send the 3D file, or a link or pictures if you don't have one. We check whether it can be made as drawn, tell you what needs to change, and then build a prototype you can hold and test."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What files do you accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "STEP files are best, because we can edit them. STL and 3MF files work for printing. If you only have a sketch, photos or a description, we can model it for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a prototype take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most small printed prototypes take 1 to 2 weeks from the day you approve the design. Larger parts, extra test rounds and special finishes take longer. We confirm timing in your quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every project gets a free quote. Send your file or idea with rough dimensions, how many you need and what the part has to do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you make more than one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We make one-offs and small runs in the studio, with no molds to pay for. If your quantity suits another process better, we'll say so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you ship?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We ship across the United States, and you can pick up from the Jersey City studio by appointment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which materials can you print?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PLA and PETG for rigid parts, TPU for soft and flexible parts, and ABS or ASA for heat and outdoor use. We can combine rigid and flexible parts in one design."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a href="/" class="brand" aria-label="LAB home"><img src="images/lab-logo.svg" alt="LAB" /></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#how-it-works">How it works</a>
+    <a href="#materials">Materials</a>
+    <a href="#work">Work</a>
+    <a href="#questions">Questions</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+    <a class="book" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#how-it-works">How it works</a>
+    <a href="#materials">Materials</a>
+    <a href="#work">Work</a>
+    <a href="#questions">Questions</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <h1>Get your 3D design professionally prototyped and made.</h1>
+    <p class="sub">LAB provides rapid prototyping for New Jersey and NYC teams from our Jersey City studio. Send a STEP, STL or 3MF file, a sketch or an AI-generated model. We review the design, flag fit or wall thickness issues and print a working part for you to test.</p>
+    <div class="actions">
+      <a class="link-arrow" href="mailto:hello@liberti-lab.com?subject=Prototype%20quote">Get a free quote →</a>
+      <a class="link-arrow" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call →</a>
+    </div>
+    <div class="facts">
+      <div>
+        <div class="fact-value">1 to 2 weeks</div>
+        <div class="fact-label">For most small printed prototypes, from the day you approve the design</div>
+      </div>
+      <div>
+        <div class="fact-value">One-offs and small runs</div>
+        <div class="fact-label">Made in the studio, with no molds to pay for</div>
+      </div>
+      <div>
+        <div class="fact-value">Ships across the US</div>
+        <div class="fact-label">Or pick up in Jersey City by appointment</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="wrap">
+    <p class="eyebrow">How it works</p>
+
+    <div class="do-row">
+      <div class="do-num">01</div>
+      <div class="do-title">Send your design</div>
+      <div class="do-desc desc">A 3D file, a link, a sketch or photos. Tell us what the part has to do, its rough size and how many you need.
+        <div class="do-specs">STEP · STL · 3MF · Sketches and photos</div>
+      </div>
+    </div>
+
+    <div class="do-row">
+      <div class="do-num">02</div>
+      <div class="do-title">Design review</div>
+      <div class="do-desc desc">An industrial designer checks wall thickness, fit, strength and how the parts go together. You hear what will work, what won't, and what we'd change.
+        <div class="do-specs">Free quote · Clear list of changes</div>
+      </div>
+    </div>
+
+    <div class="do-row">
+      <div class="do-num">03</div>
+      <div class="do-title">CAD and refinement</div>
+      <div class="do-desc desc">We update the model, or build one from scratch, and you approve it before anything is made.
+        <div class="do-specs">3D modeling · Product rendering · Electronics enclosures</div>
+      </div>
+    </div>
+
+    <div class="do-row">
+      <div class="do-num">04</div>
+      <div class="do-title">Prototype</div>
+      <div class="do-desc desc">We print, assemble and test the fit in the studio, then adjust and print again if the design needs another round.
+        <div class="do-specs">PETG · TPU · PLA · ABS · ASA</div>
+      </div>
+    </div>
+
+    <div class="do-row">
+      <div class="do-num">05</div>
+      <div class="do-title">Finished parts</div>
+      <div class="do-desc desc">Once the prototype is right, we make your one-off or small run and ship it, or have it ready for pickup.
+        <div class="do-specs">US shipping · Jersey City pickup</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section id="materials" class="wrap">
+    <p class="eyebrow">Materials and sizes</p>
+    <div class="machine">
+      <div class="machine-shots">
+        <figure>
+          <img src="images/lab-electronics.jpg" alt="Electronics workbench with circuit boards and microcontrollers at LAB" loading="lazy" />
+        </figure>
+        <figure>
+          <img src="images/lab-calipers.jpg" alt="Digital calipers measuring a printed wall at 2.50 mm" loading="lazy" />
+        </figure>
+      </div>
+      <div>
+        <h2 class="machine-name">Rigid, flexible, or both</h2>
+        <p class="machine-desc">A hard PETG shell with a soft TPU sleeve. A housing that fits a circuit board. We choose the material for what the part has to do, then measure what comes off the printer.</p>
+        <div class="machine-specs">Standard parts up to 260 × 260 × 260 mm · <a class="link-arrow" style="font-size:inherit" href="/large-format-3d-printing">Large format up to 800 × 800 × 1000 mm →</a></div>
+      </div>
+    </div>
+    <div class="mat-group">
+      <div class="mat-label">General use</div>
+      <div class="mats">
+        <span>PLA <em>— rigid, fine detail</em></span>
+        <span>PETG <em>— tough, impact resistant</em></span>
+      </div>
+    </div>
+    <div class="mat-group">
+      <div class="mat-label">Engineering grade</div>
+      <div class="mats">
+        <span>TPU <em>— flexible</em></span>
+        <span>ABS <em>— heat resistant</em></span>
+        <span>ASA <em>— UV stable, outdoor</em></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK + STUDIO -->
+  <section id="work" class="wrap">
+    <p class="eyebrow">Recent work</p>
+    <div class="studio">
+      <figure>
+        <img src="images/lab-figure-parts-greypetg-blur.webp" srcset="images/lab-figure-parts-greypetg-blur-960.webp 960w, images/lab-figure-parts-greypetg-blur.webp 1084w" sizes="(max-width: 860px) 100vw, 50vw" width="1084" height="1451" alt="3D-printed robotic torso and limb parts in grey PETG on the printer bed" loading="lazy" style="height:auto; object-position:50% 78%" />
+        <figcaption class="caption">Robotic parts, 2026. Torso and limb shells printed in PETG</figcaption>
+      </figure>
+      <div class="body">
+        <p>LAB is an <a href="/liberti-lab" style="color:inherit">industrial design studio</a> with in-house 3D printing. We work on consumer electronics, wearable hardware and packaging, with a decade of material knowledge behind every decision.</p>
+        <p>For a robotic shell, the design review can start with three questions. Where will it attach? What needs to move inside it? How much clearance does it need?</p>
+        <p>Need to integrate electronics or prepare for a production run? Explore <a href="/product-development" style="color:inherit">product development</a>.</p>
+        <p><a class="link-arrow" href="/capabilities#work">See more work →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="questions" aria-labelledby="questions-title">
+    <p class="eyebrow">Questions</p>
+    <h2 id="questions-title">Before you send a design.</h2>
+    <div class="contact-rows">
+      <h3>I designed something with AI. Can you make it?</h3>
+      <p>Yes. Send the 3D file, or a link or pictures if you don't have one. We check whether it can be made as drawn, tell you what needs to change, and then build a prototype you can hold and test.</p>
+      <h3>What files do you accept?</h3>
+      <p>STEP files are best, because we can edit them. STL and 3MF files work for printing. If you only have a sketch, photos or a description, we can model it for you.</p>
+      <h3>How long does a prototype take?</h3>
+      <p>Most small printed prototypes take 1 to 2 weeks from the day you approve the design. Larger parts, extra test rounds and special finishes take longer. We confirm timing in your quote.</p>
+      <h3>What does it cost?</h3>
+      <p>Every project gets a free quote. Send your file or idea with rough dimensions, how many you need and what the part has to do.</p>
+      <h3>Can you make more than one?</h3>
+      <p>Yes. We make one-offs and small runs in the studio, with no molds to pay for. If your quantity suits another process better, we'll say so.</p>
+      <h3>Do you ship?</h3>
+      <p>Yes. We ship across the United States, and you can pick up from the Jersey City studio by appointment.</p>
+      <h3>Which materials can you print?</h3>
+      <p>PLA and PETG for rigid parts, TPU for soft and flexible parts, and ABS or ASA for heat and outdoor use. We can combine rigid and flexible parts in one design.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Tell us what you're building.</h2>
+    <div class="contact-rows">
+      <div class="c-row"><span class="k">Email</span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></div>
+      <div class="c-row"><span class="k">Phone</span><a href="tel:+15512336933">551-233-6933</a></div>
+      <div class="c-row"><span class="k">Studio</span><span>888 Newark Ave, Jersey City, NJ 07306</span></div>
+      <div class="c-row"><span class="k">Hours</span><span>9:00–18:00, daily</span></div>
+      <div class="c-row"><span class="k">Book a call</span><a href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">30 minutes, on Cal.com →</a></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="foot">
+  <span>© 2026 LAB</span>
+  <span>888 Newark Ave, Jersey City, NJ</span>
+  <span><a href="tel:+15512336933">551-233-6933</a></span>
+  <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+  <span><a href="/privacy">Privacy</a></span>
+</div>
+
+<script>
+// Mobile menu: the inline links are display:none under 760px, so phones get this panel.
+(function () {
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('mobileMenu');
+  if (!btn || !panel) return;
+  function set(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    set(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  // if the viewport grows past the breakpoint, drop the panel
+  window.addEventListener('resize', function () { if (window.innerWidth > 760) set(false); }, { passive: true });
+})();
+</script>
+</body>
+</html>
