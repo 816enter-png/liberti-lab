@@ -510,7 +510,9 @@ section:first-of-type { border-top: 0; }
 .contact-blue .rf .rf-note { color: rgba(255,255,255,0.75); }
 /* Hero headline on one line (G, 2026-12-28) */
 .hero h1 { max-width: none; }
-@media (min-width: 701px) { .hero h1 { white-space: nowrap; } }
+.hero h1 { max-width: none; }
+.hero h1 .h1-line { display: block; }
+@media (min-width: 701px) { .hero h1 .h1-line { white-space: nowrap; } }
 /* No hairlines around the facts row (G, 2026-12-28) */
 .hero .facts { border-top: 0; }
 /* Partemis 01 as a small label over the specs (G, 2026-12-28) */
@@ -619,7 +621,7 @@ section:first-of-type { border-top: 0; }
   <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-blue">
-    <h1>Design and Fabrication Studio.</h1>
+    <h1><span class="h1-line">LAB (Liberti Additive Build)</span><span class="h1-line">A Design and Fabrication Studio</span><span class="h1-line">Based in Jersey City.</span></h1>
     <p class="sub">We take an idea from first sketch to finished part — CAD, functional prototypes, and large-format 3D printing, all in one studio.</p>
     <div class="actions">
       <a class="link-arrow" href="#work">See the work →</a>
