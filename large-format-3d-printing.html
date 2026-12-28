@@ -349,6 +349,21 @@ section:first-of-type { border-top: 0; }
   color: var(--grey-1); max-width: 52ch;
 }
 .studio figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* Studio: full-width photo with the copy on a blurred panel over it */
+#studio { padding-top: 0; padding-bottom: 0; }
+.studio { position: relative; display: block; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
+.studio figure { margin: 0; }
+.studio figure img { display: block; width: 100%; aspect-ratio: auto; height: clamp(560px, 62vw, 980px); object-fit: cover; }
+.studio > div:first-child {
+  position: absolute; z-index: 1; top: clamp(16px, 2.4vw, 40px); right: clamp(16px, 2.4vw, 40px);
+  width: min(48%, 720px); padding: clamp(24px, 3vw, 48px);
+  display: block;
+  background: rgba(10, 10, 10, 0.45); border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(9px) saturate(1.1); backdrop-filter: blur(9px) saturate(1.1);
+}
+.studio > div:first-child .body { color: #F2F2F2; font-size: clamp(16px, 1.25vw, 26px); max-width: none; }
+.studio .caption { position: static; margin: 0 0 0.6em; font-size: var(--t-large); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: #F2F2F2; }
+@media (max-width: 860px) { .studio > div:first-child { width: auto; left: 16px; top: auto; bottom: 16px; } .studio > div:first-child .body { font-size: 15px; } .studio figure img { height: 640px; } }
 .caption { font-size: var(--t-meta); color: var(--grey-2); margin-top: 10px; }
 
 /* ===== Contact ===== */
@@ -612,18 +627,17 @@ section:first-of-type { border-top: 0; }
 
   <!-- STUDIO -->
   <section id="studio" class="wrap">
-    <p class="eyebrow">Studio</p>
     <div class="studio">
       <div>
+        <h2 class="caption">Prototyping &amp; Product Development Studio — NJ, NYC</h2>
         <div class="body">
-          <p>Built to turn concepts into reality. Modeling, full-scale printing and hand finishing share one room in Jersey City, across the Hudson from Lower Manhattan.</p>
-          <p>Make it, hold it, push it further. Every round happens in one studio — no handoffs, no outside vendors, nothing lost between the first sketch and the finished object.</p>
           <p>Liberti Additive Build works with architects, designers, engineers and everyone in between, realizing conceptual ideas in physical form.</p>
+          <p>Built to turn concepts into reality. Modeling, full-scale printing and hand finishing share one room in Jersey City, across the Hudson from Lower Manhattan.</p>
+          <p>Concept. Prototype. Test. Production. Every round of development happens in our studio — no handoffs, no outside vendors, nothing lost between the first sketch and the finished object.</p>
         </div>
       </div>
       <figure>
         <img src="images/lab-studio.jpg" alt="Inside the LAB studio — large-format printer and print rack with desktop printers and filament spools" loading="lazy" />
-        <figcaption class="caption">The studio floor, Jersey City</figcaption>
       </figure>
     </div>
   </section>
