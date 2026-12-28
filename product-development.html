@@ -127,7 +127,7 @@
   --stroke:  rgba(255,255,255,0.16);
   --area:    #161616;
   --accent:  #210FEA;            /* same cobalt as light mode — white on it = 9.05:1 */
-  --accent-ink: #8678FF;         /* accent as text on black = 5.79:1 */
+  --accent-ink: #210FEA;         /* hover = button blue (G, 2026-12-27) */
 }
 body { transition: background-color .25s ease, color .25s ease; }
 [data-theme="dark"] .top { background: rgba(10,10,10,0.62); border-bottom-color: rgba(255,255,255,0.14); }
@@ -374,6 +374,10 @@ section:first-of-type { border-top: 0; }
 .c-row:last-child { border-bottom: 1px solid var(--stroke); }
 .c-row .k { color: var(--grey-1); min-width: 120px; }
 .c-row a:hover { color: var(--accent-ink); }
+.c-row .c-call { display: inline-flex; align-items: center; gap: 14px; }
+.c-row a.c-go { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 32px;
+  background: transparent; color: var(--fg); border: 1px solid var(--stroke); font-size: 18px; line-height: 1; transition: background .2s, border-color .2s, color .2s; }
+.c-row a.c-go:hover, .c-row a.c-go:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ===== Footer ===== */
 .foot {
@@ -383,6 +387,52 @@ section:first-of-type { border-top: 0; }
   border-top: 1px solid var(--stroke);
 }
 .foot a:hover { color: var(--accent-ink); }
+
+/* Footer: copyright + privacy on the left, links and contact on the right */
+.foot { justify-content: space-between; align-items: flex-end; }
+.foot .foot-l { display: flex; flex-direction: column; gap: 6px; }
+.foot { flex-wrap: nowrap; gap: 24px 48px; }
+.foot .foot-l { flex: none; }
+.foot .foot-r { display: flex; gap: 6px 56px; justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
+.foot .foot-col { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 700px) { .foot { flex-wrap: wrap; } .foot .foot-r { justify-content: flex-start; flex-wrap: wrap; } }
+
+/* Contact: Form + Book a call buttons and project request form */
+.contact-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px 40px; flex-wrap: wrap; }
+.contact-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 200px; }
+.contact-actions a.cta {
+  display: block; text-align: center;
+  font-size: var(--t-meta); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--fg); background: transparent; border: 1px solid var(--stroke);
+  padding: 14px 22px; white-space: nowrap; transition: background .2s, border-color .2s, color .2s;
+}
+.contact-actions a.cta:hover, .contact-actions a.cta:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rf { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; max-width: 900px; }
+.rf[hidden] { display: none; }
+.rf label { display: flex; flex-direction: column; gap: 6px; font-size: var(--t-meta); color: var(--grey-1); }
+.rf .full { grid-column: 1 / -1; }
+.rf input, .rf select, .rf textarea {
+  font: inherit; font-size: 16px; color: var(--fg); background: transparent;
+  border: 1px solid var(--stroke); padding: 12px 14px; border-radius: 0;
+}
+.rf textarea { min-height: 140px; resize: vertical; }
+.rf input:focus, .rf select:focus, .rf textarea:focus { outline: none; border-color: var(--accent); }
+.rf select option { color: #0A0A0A; }
+.rf button {
+  justify-self: start; font: inherit; font-size: var(--t-meta); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: var(--accent); border: 0; padding: 14px 26px; cursor: pointer;
+}
+.rf button:hover { background: #3D2EF5; }
+.rf .rf-hp { display: none; }
+.rf .rf-files { display: flex; flex-direction: column; gap: 6px; font-size: var(--t-meta); color: var(--grey-1); }
+.rf .rf-files label { display: block; }
+.rf .rf-files-row { display: flex; gap: 10px; }
+.rf .rf-files-row input { flex: 1; min-width: 0; }
+.rf .rf-upload { display: inline-flex; align-items: center; font-size: var(--t-meta); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--fg); border: 1px solid var(--stroke); padding: 0 18px; height: 49.6px; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+.rf .rf-upload:hover, .rf .rf-upload:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rf .rf-note { grid-column: 1 / -1; font-size: var(--t-meta); color: var(--grey-2); }
+@media (max-width: 700px) { .rf { grid-template-columns: 1fr; } .contact-actions { width: 100%; } }
 </style>
 <script>
 // Theme: set before paint so there's no flash. Honours the OS setting until the
@@ -490,12 +540,10 @@ section:first-of-type { border-top: 0; }
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
     </button>
-    <a class="book" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
   </nav>
   <div class="mobile-menu" id="mobileMenu" hidden>
     <a href="/capabilities">What we do</a>
     <a href="/capabilities#contact">Contact</a>
-    <a href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
 </header>
 
@@ -506,7 +554,7 @@ section:first-of-type { border-top: 0; }
     <h1>Physical product development for New Jersey and NYC.</h1>
     <p class="sub">LAB (Liberti Additive Build) develops physical products in Jersey City, NJ. We take a concept or existing prototype through mechanical CAD, electronics integration, fit testing and pre-production samples. We also make one-offs and small runs in-house.</p>
     <div class="actions">
-      <a class="link-arrow" href="mailto:hello@liberti-lab.com?subject=Product%20development%20quote">Request a free quote →</a>
+      <a class="link-arrow" href="#request">Start a project →</a>
       <a class="link-arrow" href="https://cal.com/liberti-lab/30min">Book a call →</a>
     </div>
   </section>
@@ -542,25 +590,63 @@ section:first-of-type { border-top: 0; }
   </section>
   <section id="contact" class="wrap contact">
     <p class="eyebrow">Contact</p>
-    <h2>Tell us what you're building.</h2>
+    <div class="contact-head">
+      <h2>Tell us what you're building.</h2>
+      <div class="contact-actions">
+        <a class="cta" id="formBtn" href="#request" aria-expanded="false" aria-controls="requestForm">Form</a>
+        <a class="cta alt" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
+      </div>
+    </div>
+    <form class="rf" id="requestForm" hidden novalidate action="https://api.web3forms.com/submit" method="POST" aria-label="Project request form">
+      <input type="hidden" name="access_key" value="0823f172-a3ee-4a29-9a88-ccbbf0ed0247">
+      <input type="hidden" name="subject" value="Project request from liberti-lab.com">
+      <input type="hidden" name="from_name" value="LAB project form">
+      <input type="checkbox" name="botcheck" class="rf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name *<input name="name" required autocomplete="name"></label>
+      <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Project type *<select name="type" required>
+        <option value="">Choose one</option>
+        <option>Prototype</option>
+        <option>Product development</option>
+        <option>Large-format 3D print</option>
+        <option>Custom signage</option>
+        <option>Other</option>
+      </select></label>
+      <label>Approximate size<input name="size" placeholder="e.g. 600 x 400 x 300 mm"></label>
+      <label>Quantity<input name="qty" placeholder="e.g. 1, 10, 50"></label>
+      <label>Material<input name="material" placeholder="e.g. PETG, PLA, not sure"></label>
+      <div class="rf-files"><label for="rf-link">Paste the link OR upload file</label><div class="rf-files-row"><input id="rf-link" name="link" placeholder="Drive, Dropbox or WeTransfer link to CAD, sketches or photos"><a class="rf-upload" href="https://www.dropbox.com/request/ywys0i3ktushrug8z3kj" target="_blank" rel="noopener">Upload CAD</a></div></div>
+      <label class="full">Project details *<textarea name="details" required placeholder="What is it, what does it need to do, and when do you need it?"></textarea></label>
+      <button type="submit">Send request</button>
+      <p class="rf-note" role="status" aria-live="polite">Goes straight to hello@liberti-lab.com.</p>
+    </form>
     <div class="contact-rows">
       <div class="c-row"><span class="k">Email</span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></div>
       <div class="c-row"><span class="k">Phone</span><a href="tel:+15512336933">551-233-6933</a></div>
       <div class="c-row"><span class="k">Studio</span><span>888 Newark Ave, Jersey City, NJ 07306</span></div>
       <div class="c-row"><span class="k">Hours</span><span>8 AM – 8 PM, daily</span></div>
-      <div class="c-row"><span class="k">Book a call</span><a href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">30 Minutes — Schedule Call Here →</a></div>
     </div>
   </section>
 
 </main>
 
 <div class="foot">
-  <span>© 2026 LAB</span>
-  <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
-  <span>888 Newark Ave, Jersey City, NJ</span>
-  <span><a href="tel:+15512336933">551-233-6933</a></span>
-  <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
-  <span><a href="/privacy">Privacy</a></span>
+  <div class="foot-l">
+    <span><a href="/privacy">Privacy</a></span>
+    <span>© 2026 Liberti Additive Build</span>
+  </div>
+  <div class="foot-r">
+    <div class="foot-col">
+      <a href="/product-prototyping" style="color:inherit">Prototyping</a>
+      <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
+    </div>
+    <div class="foot-col">
+      <span>888 Newark Ave, Jersey City, NJ</span>
+      <span><a href="tel:+15512336933">551-233-6933</a></span>
+      <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -586,5 +672,6 @@ section:first-of-type { border-top: 0; }
   window.addEventListener('resize', function () { if (window.innerWidth > 760) set(false); }, { passive: true });
 })();
 </script>
+<script src="/js/request-form.js" defer></script>
 </body>
 </html>

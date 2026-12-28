@@ -102,7 +102,7 @@
   --stroke:  rgba(255,255,255,0.16);
   --area:    #161616;
   --accent:  #210FEA;            /* same cobalt as light mode — white on it = 9.05:1 */
-  --accent-ink: #8678FF;         /* accent as text on black = 5.79:1 */
+  --accent-ink: #210FEA;         /* hover = button blue (G, 2026-12-27) */
 }
 body { transition: background-color .25s ease, color .25s ease; }
 [data-theme="dark"] .top { background: rgba(10,10,10,0.62); border-bottom-color: rgba(255,255,255,0.14); }
@@ -358,6 +358,15 @@ section:first-of-type { border-top: 0; }
   border-top: 1px solid var(--stroke);
 }
 .foot a:hover { color: var(--accent-ink); }
+
+/* Footer: copyright + privacy on the left, links and contact on the right */
+.foot { justify-content: space-between; align-items: flex-end; }
+.foot .foot-l { display: flex; flex-direction: column; gap: 6px; }
+.foot { flex-wrap: nowrap; gap: 24px 48px; }
+.foot .foot-l { flex: none; }
+.foot .foot-r { display: flex; gap: 6px 56px; justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
+.foot .foot-col { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 700px) { .foot { flex-wrap: wrap; } .foot .foot-r { justify-content: flex-start; flex-wrap: wrap; } }
 </style>
 <script>
 // Theme: set before paint so there's no flash. Honours the OS setting until the
@@ -407,12 +416,10 @@ section:first-of-type { border-top: 0; }
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
     </button>
-    <a class="book" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
   </nav>
   <div class="mobile-menu" id="mobileMenu" hidden>
     <a href="/capabilities">What we do</a>
     <a href="/capabilities#contact">Contact</a>
-    <a href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
 </header>
 
@@ -428,8 +435,8 @@ section:first-of-type { border-top: 0; }
       <p>The site uses Vercel Web Analytics and Speed Insights to count visits and measure page speed. Vercel, our web host, also processes technical details such as your IP address to deliver pages. Your light or dark mode choice is saved in your own browser.</p>
       <h3>Email and phone</h3>
       <p>If you contact us, we receive what you send: your name, contact details, files and project information. We use it to answer you, prepare quotes and do the work.</p>
-      <h3>Custom signs</h3>
-      <p>When you submit the custom signs form, Web3Forms processes the contact details and project information you enter to deliver your request to LAB.</p>
+      <h3>Project and signage forms</h3>
+      <p>When you submit the project request form or the custom signage form, Web3Forms processes the contact details and project information you enter to deliver your request to LAB.</p>
       <h3>Booking a call</h3>
       <p>Calls are booked through Cal.com, which collects the details you enter. Cal.com has its own privacy policy.</p>
       <h3>Quote tools</h3>
@@ -445,12 +452,22 @@ section:first-of-type { border-top: 0; }
 </main>
 
 <div class="foot">
-  <span>© 2026 LAB</span>
-  <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
-  <span>888 Newark Ave, Jersey City, NJ</span>
-  <span><a href="tel:+15512336933">551-233-6933</a></span>
-  <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
-  <span><a href="/privacy">Privacy</a></span>
+  <div class="foot-l">
+    <span><a href="/privacy">Privacy</a></span>
+    <span>© 2026 Liberti Additive Build</span>
+  </div>
+  <div class="foot-r">
+    <div class="foot-col">
+      <a href="/product-prototyping" style="color:inherit">Prototyping</a>
+      <a href="/product-development" style="color:inherit">Product development</a>
+      <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
+    </div>
+    <div class="foot-col">
+      <span>888 Newark Ave, Jersey City, NJ</span>
+      <span><a href="tel:+15512336933">551-233-6933</a></span>
+      <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+    </div>
+  </div>
 </div>
 
 <script>

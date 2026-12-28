@@ -99,7 +99,7 @@
   --stroke:  rgba(255,255,255,0.16);
   --area:    #161616;
   --accent:  #210FEA;            /* same cobalt as light mode — white on it = 9.05:1 */
-  --accent-ink: #8678FF;         /* accent as text on black = 5.79:1 */
+  --accent-ink: #210FEA;         /* hover = button blue (G, 2026-12-27) */
 }
 body { transition: background-color .25s ease, color .25s ease; }
 [data-theme="dark"] .top { background: rgba(10,10,10,0.62); border-bottom-color: rgba(255,255,255,0.14); }
@@ -346,6 +346,10 @@ section:first-of-type { border-top: 0; }
 .c-row:last-child { border-bottom: 1px solid var(--stroke); }
 .c-row .k { color: var(--grey-1); min-width: 120px; }
 .c-row a:hover { color: var(--accent-ink); }
+.c-row .c-call { display: inline-flex; align-items: center; gap: 14px; }
+.c-row a.c-go { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 32px;
+  background: transparent; color: var(--fg); border: 1px solid var(--stroke); font-size: 18px; line-height: 1; transition: background .2s, border-color .2s, color .2s; }
+.c-row a.c-go:hover, .c-row a.c-go:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ===== Footer ===== */
 .foot {
@@ -355,6 +359,15 @@ section:first-of-type { border-top: 0; }
   border-top: 1px solid var(--stroke);
 }
 .foot a:hover { color: var(--accent-ink); }
+
+/* Footer: copyright + privacy on the left, links and contact on the right */
+.foot { justify-content: space-between; align-items: flex-end; }
+.foot .foot-l { display: flex; flex-direction: column; gap: 6px; }
+.foot { flex-wrap: nowrap; gap: 24px 48px; }
+.foot .foot-l { flex: none; }
+.foot .foot-r { display: flex; gap: 6px 56px; justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
+.foot .foot-col { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 700px) { .foot { flex-wrap: wrap; } .foot .foot-r { justify-content: flex-start; flex-wrap: wrap; } }
 </style>
 <script>
 // Theme: set before paint so there's no flash. Honours the OS setting until the
@@ -406,7 +419,6 @@ section:first-of-type { border-top: 0; }
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
     </button>
-    <a class="book" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Book a call</a>
   </nav>
   <div class="mobile-menu" id="mobileMenu" hidden>
     <a href="#capabilities">Capabilities</a>
@@ -420,23 +432,23 @@ section:first-of-type { border-top: 0; }
 
   <!-- HERO -->
   <section class="hero wrap">
-    <h1>LAB (Liberti Additive Build) is a design and fabrication studio in Jersey City.</h1>
+    <h1>LAB is a design and fabrication studio in Jersey City.</h1>
     <p class="sub">We take an idea from first sketch to finished part — CAD, functional prototypes, and large-format 3D printing, all in one studio.</p>
     <div class="actions">
       <a class="link-arrow" href="#work">See the work →</a>
-      <a class="link-arrow" href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">Start a project →</a>
+      <a class="link-arrow" href="/capabilities#request">Start a project →</a>
     </div>
     <div class="facts">
       <div>
-        <div class="fact-value">Any scale</div>
+        <div class="fact-value">Any Scale</div>
         <div class="fact-label">Palm-size components to furniture-scale objects, printed in a single piece</div>
       </div>
       <div>
-        <div class="fact-value">No tooling</div>
+        <div class="fact-value">No Tooling</div>
         <div class="fact-label">One-off and low-volume work, without molds or minimums</div>
       </div>
       <div>
-        <div class="fact-value">End to end</div>
+        <div class="fact-value">End to End</div>
         <div class="fact-label">Design, prototype and low-volume production in-house</div>
       </div>
     </div>
@@ -456,7 +468,7 @@ section:first-of-type { border-top: 0; }
       </div>
       <div>
         <h3 class="machine-name">Partemis 01</h3>
-        <p class="machine-desc">Large Format Additive Manufacturing. Objects at furniture scale produced in a single run — no seams, no glue-ups, no hidden joints.</p>
+        <p class="machine-desc">Large Format Additive Manufacturing.<br>Objects at furniture scale produced in a single run — no seams, no glue-ups, no hidden joints.</p>
         <div class="machine-specs">800 × 800 × 1000 mm · 2.5 mm solid single-pass walls</div>
       </div>
     </div>
@@ -625,17 +637,28 @@ section:first-of-type { border-top: 0; }
       <div class="c-row"><span class="k">Phone</span><a href="tel:+15512336933">551-233-6933</a></div>
       <div class="c-row"><span class="k">Studio</span><span>888 Newark Ave, Jersey City, NJ 07306</span></div>
       <div class="c-row"><span class="k">Hours</span><span>8 AM – 8 PM, daily</span></div>
-      <div class="c-row"><span class="k">Book a call</span><a href="https://cal.com/liberti-lab/30min" target="_blank" rel="noopener">30 Minutes — Schedule Call Here →</a></div>
     </div>
   </section>
 
 </main>
 
 <div class="foot">
-  <span>© 2026 LAB</span>
-  <span>888 Newark Ave, Jersey City, NJ</span>
-  <span><a href="tel:+15512336933">551-233-6933</a></span>
-  <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+  <div class="foot-l">
+    <a href="/privacy" style="color:inherit">Privacy</a>
+    <span>© 2026 Liberti Additive Build</span>
+  </div>
+  <div class="foot-r">
+    <div class="foot-col">
+      <a href="/product-prototyping" style="color:inherit">Prototyping</a>
+      <a href="/product-development" style="color:inherit">Product development</a>
+      <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
+    </div>
+    <div class="foot-col">
+      <span>888 Newark Ave, Jersey City, NJ</span>
+      <span><a href="tel:+15512336933">551-233-6933</a></span>
+      <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+    </div>
+  </div>
 </div>
 
 <script>
