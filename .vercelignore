@@ -4,3 +4,10 @@ process photos/
 .claude/
 *.log
 .env*
+
+# No live quote calculators (G, 2026-12-27) - files kept in repo, not deployed
+partemis-quote.html
+partemis-pricing.js
+cost-calculator.html
+api/
+llms.txt

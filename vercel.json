@@ -1,10 +1,46 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/lab-rebuild", "destination": "/capabilities", "permanent": true },
-    { "source": "/lab-rebuild.html", "destination": "/capabilities", "permanent": true }
+    {
+      "source": "/lab-rebuild",
+      "destination": "/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/lab-rebuild.html",
+      "destination": "/capabilities",
+      "permanent": true
+    },
+    {
+      "source": "/partemis-quote",
+      "destination": "/project-partemis",
+      "permanent": false
+    },
+    {
+      "source": "/partemis-quote.html",
+      "destination": "/project-partemis",
+      "permanent": false
+    },
+    {
+      "source": "/cost-calculator",
+      "destination": "/project-partemis",
+      "permanent": false
+    },
+    {
+      "source": "/cost-calculator.html",
+      "destination": "/project-partemis",
+      "permanent": false
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/home" }
+    {
+      "source": "/",
+      "destination": "/home"
+    }
   ]
 }
