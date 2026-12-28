@@ -22,10 +22,10 @@
   --ff:'D-DIN',Arial,sans-serif;
 
   --t-hero: clamp(40px, 7.4vw, 96px);
-  --t-lead: clamp(22px, 2.6vw, 32px);
-  --t-body: clamp(17px, 1.5vw, 21px);
-  --t-small:17px;
-  --t-meta: 15px;
+  --t-lead: clamp(26px, calc(2.6vw + 4px), 36px);
+  --t-body: clamp(21px, calc(1.5vw + 4px), 25px);
+  --t-small:21px;
+  --t-meta: 19px;
 
   --gutter:24px;
   /* side margin = the landing page's header rule; no column cap */
@@ -192,7 +192,7 @@ figcaption { font-size:var(--t-meta); color:var(--grey-2); margin-top:10px; }
   var root = document.documentElement, KEY = 'll-theme', saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var dark = saved ? saved === 'dark'
-                   : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                   : true; /* dark by default; toggle choice is remembered */
   function apply(d) {
     root.setAttribute('data-theme', d ? 'dark' : 'light');
     var b = document.getElementById('theme');

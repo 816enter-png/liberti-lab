@@ -30,11 +30,6 @@
       "source": "/cost-calculator.html",
       "destination": "/project-partemis",
       "permanent": false
-    },
-    {
-      "source": "/llms.txt",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "rewrites": [

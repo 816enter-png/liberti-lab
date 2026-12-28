@@ -1,26 +1,29 @@
 # LAB (Liberti Additive Build)
 
-> Design and fabrication studio in Jersey City, NJ. Large-format FDM 3D printing on Partemis 01: single-piece parts up to 800 × 800 × 1000 mm with 2.5 mm structural walls.
+> Design and fabrication studio in Jersey City, NJ. Product design, CAD, functional prototypes, large-format 3D printing and custom signage, all in one studio. Single-piece prints up to 800 × 800 × 1000 mm on the Partemis 01.
 
-## Partemis Quote (for AI agents)
+LAB works with architects, designers, engineers and businesses in Jersey City, Hoboken, New York City and across New Jersey. One-offs and low-volume runs, no molds, tooling or minimums. Ships across the United States; studio pickup by appointment.
 
-- MCP server (Streamable HTTP): https://liberti-lab.com/api/mcp
-  Tools: partemis_specs, partemis_quote, partemis_request_print
-- REST: GET https://liberti-lab.com/api/quote (specs), POST https://liberti-lab.com/api/quote (estimate)
-  Body: {"stl_base64": "..."} or {"dims_mm": [x,y,z], "volume_cm3": n, "surface_area_cm2": n}, plus optional "material" (PETG|PLA), "fill" (shell|reinforced), "quantity"
-- Human page: https://liberti-lab.com/partemis-quote
+## Key facts
 
-Estimates are not orders. LAB reviews every file and confirms price and lead time by email before printing. Agents cannot start a print.
+- Location: 888 Newark Ave, Jersey City, NJ 07306 (across the Hudson from Lower Manhattan)
+- Hours: 8 AM to 8 PM, every day
+- Large-format printer: Partemis 01, 800 × 800 × 1000 mm build volume, 2.5 mm single walls, 0.6 mm to 2.4 mm nozzles
+- Desktop printing: multi-material FDM, 260 × 260 × 260 mm standard size
+- Materials: PLA, PETG (general use); ABS, ASA, TPU (engineering grade)
+- File formats accepted: STEP, STL, 3MF; sketches, photos and rough dimensions also work
+- Contact: hello@liberti-lab.com · 551-233-6933 · project form at https://liberti-lab.com/capabilities#contact
 
-## Pages
+## Services
 
-- [Product development](https://liberti-lab.com/product-development) — mechanical CAD, electronics integration, prototype assemblies and pre-production samples for New Jersey and New York City.
+- [What we do](https://liberti-lab.com/capabilities): overview of capabilities, materials, work and FAQ
+- [Large-format 3D printing](https://liberti-lab.com/large-format-3d-printing): furniture-scale and architectural parts printed in one piece
+- [Product prototyping](https://liberti-lab.com/product-prototyping): CAD review, functional prototypes, one-offs and small runs
+- [Product development](https://liberti-lab.com/product-development): mechanical CAD, electronics integration, prototype rounds and pre-production samples
+- [Custom signage](https://liberti-lab.com/custom-signs): dimensional, illuminated and event signage for businesses
+- [Partemis 01](https://liberti-lab.com/project-partemis): the studio's large-format printer
 
-- [Product prototyping](https://liberti-lab.com/product-prototyping) — CAD review, PETG and TPU prototypes, one-offs and small runs. Free quotes. Small printed prototypes typically take 1 to 2 weeks after design approval. US shipping and Jersey City pickup by appointment.
-- [Industrial design](https://liberti-lab.com/liberti-lab)
+## Optional
+
+- [Home](https://liberti-lab.com/)
 - [Privacy](https://liberti-lab.com/privacy)
-
-- [Partemis 01](https://liberti-lab.com/project-partemis): the large-format printer
-- [Capabilities](https://liberti-lab.com/capabilities)
-- [Large-format 3D printing](https://liberti-lab.com/large-format-3d-printing)
-- Contact: hello@liberti-lab.com · 551-233-6933

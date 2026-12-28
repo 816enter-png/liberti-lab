@@ -380,7 +380,7 @@ section:first-of-type { border-top: 0; }
   var root = document.documentElement, KEY = 'll-theme', saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var dark = saved ? saved === 'dark'
-                   : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                   : true; /* dark by default; toggle choice is remembered */
   function apply(d) {
     root.setAttribute('data-theme', d ? 'dark' : 'light');
     var b = document.getElementById('theme');

@@ -46,6 +46,62 @@
   "knowsAbout": ["3D printing","Large-format FDM","Rapid prototyping","CAD modeling","Product design","Custom signage"]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the largest part you can print?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 800 × 800 × 1000 mm in a single piece on the Partemis 01, with 2.5 mm single walls and nozzles from 0.6 mm to 2.4 mm for fine to coarse detail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What materials do you print?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PLA and PETG for general use. ABS, ASA and TPU for engineering-grade parts that need heat resistance, UV stability or flexibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a finished CAD file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Send a sketch, photo or rough dimensions and we model it in-house. If you already have a file, STEP, STL and 3MF all work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a minimum order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We make one-offs and low-volume runs with no molds, tooling or minimums."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are you located, and who do you work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our studio is at 888 Newark Ave in Jersey City, NJ, across the Hudson from Lower Manhattan. We work with architects, designers, engineers and businesses in Jersey City, Hoboken, New York City and across New Jersey, ship across the United States, and offer studio pickup by appointment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start a project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the project form on this page to describe what you're building and upload your files, or email hello@liberti-lab.com or call 551-233-6933."
+      }
+    }
+  ]
+}
+</script>
 <style>
 /* ===== D-DIN, self-hosted (SIL OFL) ===== */
 @font-face {
@@ -76,10 +132,10 @@
   --t-hero:  clamp(40px, 7.0vw, 92px);
   --t-open:  clamp(30px, 4.2vw, 56px);
   --t-large: clamp(26px, 3.2vw, 44px);
-  --t-lead:  clamp(21px, 2.3vw, 30px);
-  --t-body:  clamp(17px, 1.5vw, 21px);
-  --t-small: 17px;
-  --t-meta:  15px;
+  --t-lead:  clamp(25px, calc(2.3vw + 4px), 34px);
+  --t-body:  clamp(21px, calc(1.5vw + 4px), 25px);
+  --t-small: 21px;
+  --t-meta:  19px;
 
   /* grid */
   --gutter: 24px;
@@ -308,6 +364,7 @@ section:first-of-type { border-top: 0; }
 .cap thead th { color: var(--grey-1); font-size: var(--t-meta); padding-bottom: 14px; }
 .cap tbody th { color: var(--grey-1); width: 26%; }
 .cap-scroll { overflow-x: auto; }
+.mat-wrap + .cap-scroll { margin-top: clamp(48px, 6vw, 80px); }
 @media (max-width: 680px) { .cap { min-width: 560px; } }
 
 /* ===== Materials — two groups, hairline rows, no chips ===== */
@@ -346,9 +403,9 @@ section:first-of-type { border-top: 0; }
   background: rgba(10, 10, 10, 0.45);
   -webkit-backdrop-filter: blur(9px) saturate(1.1); backdrop-filter: blur(9px) saturate(1.1);
 }
-.studio > div:first-child .body { color: #F2F2F2; font-size: clamp(16px, 1.25vw, 26px); max-width: none; }
+.studio > div:first-child .body { color: #F2F2F2; font-size: clamp(20px, calc(1.25vw + 4px), 30px); max-width: none; }
 .studio .caption { position: static; margin: 0 0 0.6em; font-size: var(--t-large); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: #F2F2F2; }
-@media (max-width: 860px) { .studio > div:first-child { width: auto; left: 16px; top: auto; bottom: 16px; } .studio > div:first-child .body { font-size: 15px; } .studio figure img { height: 640px; } }
+@media (max-width: 860px) { .studio > div:first-child { width: auto; left: 16px; top: auto; bottom: 16px; } .studio > div:first-child .body { font-size: 19px; } .studio figure img { height: 640px; } }
 .caption { font-size: var(--t-meta); color: var(--grey-2); margin-top: 10px; }
 
 /* ===== Contact ===== */
@@ -400,7 +457,7 @@ section:first-of-type { border-top: 0; }
 .rf label { display: flex; flex-direction: column; gap: 6px; font-size: var(--t-meta); color: var(--grey-1); }
 .rf .full { grid-column: 1 / -1; }
 .rf input, .rf select, .rf textarea {
-  font: inherit; font-size: 16px; color: var(--fg); background: transparent;
+  font: inherit; font-size: 20px; color: var(--fg); background: transparent;
   border: 1px solid var(--stroke); padding: 12px 14px; border-radius: 0;
 }
 .rf textarea { min-height: 140px; resize: vertical; }
@@ -470,6 +527,7 @@ section:first-of-type { border-top: 0; }
 .mat-shot { margin: 0; }
 .mat-wrap .mat-group { grid-template-columns: 130px minmax(0, 1fr); }
 .mat-wrap .mats span { white-space: nowrap; }
+@media (max-width: 600px) { .mat-wrap .mat-group { grid-template-columns: 1fr; gap: 6px; } .mat-wrap .mats span { white-space: normal; } }
 .mat-shot { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
 /* Printer crop, set in _crop-editor.html: width / left / top as % of the square */
 .mat-shot img { position: absolute; display: block; height: auto; max-width: none; width: 100%; left: 0%; top: -27.5%; }
@@ -481,6 +539,17 @@ section:first-of-type { border-top: 0; }
 .cap thead th { color: var(--fg); font-weight: 400; font-size: var(--t-small); }
 .work-title { margin-bottom: clamp(28px, 4vw, 44px); }
 #what-we-do .do-row:last-of-type { border-bottom: 0; }
+#faq .faq-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: var(--gutter); padding: 26px 0; border-top: 1px solid var(--stroke); }
+#faq .faq-row:first-of-type { border-top: 0; }
+#faq .faq-q { font-size: var(--t-body); font-weight: 400; color: var(--fg); margin: 0; line-height: 1.35; }
+#faq .faq-a { font-size: var(--t-body); color: var(--grey-1); margin: 0; max-width: 60ch; }
+@media (max-width: 860px) { #faq .faq-row { grid-template-columns: 1fr; gap: 8px; } }
+/* wide screens: square photos capped to the screen height, text aligned to the photo's top edge */
+@media (min-width: 861px) {
+  .machine { grid-template-columns: minmax(0, min(58%, 80vh)) minmax(0, 1fr); align-items: start; }
+  .mat-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, min(58%, 80vh)); align-items: start; }
+}
+.hero .facts .fact-label { max-width: none; }
 #what-we-do .do-row:first-of-type { border-top: 0; }
 .cap tbody tr:last-child th, .cap tbody tr:last-child td { border-bottom: 0; }
 .contact-rows .c-row:first-child { border-top: 0; }
@@ -497,7 +566,7 @@ section:first-of-type { border-top: 0; }
   var root = document.documentElement, KEY = 'll-theme', saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var dark = saved ? saved === 'dark'
-                   : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                   : true; /* dark by default; toggle choice is remembered */
   function apply(d) {
     root.setAttribute('data-theme', d ? 'dark' : 'light');
     var b = document.getElementById('theme');
@@ -588,18 +657,6 @@ section:first-of-type { border-top: 0; }
       </div>
     </div>
 
-    <div class="cap-scroll">
-      <table class="cap">
-        <thead>
-          <tr><th></th><th>Multi-material desktop FDM</th><th>Large-format FDM</th></tr>
-        </thead>
-        <tbody>
-          <tr><th>Build volume</th><td>260 × 260 × 260 mm</td><td>800 × 800 × 1000 mm, single piece</td></tr>
-          <tr><th>Best for</th><td>Standard-size parts, prototypes, batch runs</td><td>Signage, props, furniture-scale objects</td></tr>
-          <tr><th>Wall capability</th><td>Fine detail, standard walls</td><td>2.5 mm solid single-pass walls</td></tr>
-        </tbody>
-      </table>
-    </div>
 
     <div class="mat-wrap">
       <div class="mat-list">
@@ -623,6 +680,19 @@ section:first-of-type { border-top: 0; }
       <figure class="mat-shot">
         <img src="images/lab-largeformat-blur.webp" alt="Partemis 01 mid-print — the head extruding a tall translucent sculptural part" loading="lazy" />
       </figure>
+    </div>
+
+    <div class="cap-scroll">
+      <table class="cap">
+        <thead>
+          <tr><th></th><th>Multi-material desktop FDM</th><th>Large-format FDM</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Build volume</th><td>260 × 260 × 260 mm</td><td>800 × 800 × 1000 mm, single piece</td></tr>
+          <tr><th>Best for</th><td>Standard-size parts, prototypes, batch runs</td><td>Signage, props, furniture-scale objects</td></tr>
+          <tr><th>Wall capability</th><td>Fine detail, standard walls</td><td>2.5 mm solid single-pass walls</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -708,7 +778,7 @@ section:first-of-type { border-top: 0; }
 
     <div class="do-row">
       <div class="do-num">03</div>
-      <div class="do-title">Design &amp; CAD</div>
+      <div class="do-title">Product Design</div>
       <div class="do-desc desc">From napkin sketch to production-ready model, with renders for approval before anything is printed.
         <div class="do-specs">3D modeling · Product rendering · Packaging and branding</div>
       </div>
@@ -728,6 +798,36 @@ section:first-of-type { border-top: 0; }
       <div class="do-desc desc">The full path from idea to working product — enclosures, electronics integration, molds, and low-to-mid volume runs.
         <div class="do-specs">Design for manufacturing · Iterative prototype rounds · Pre-production samples</div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <h2 class="machine-name work-title">Questions</h2>
+    <div class="faq-row">
+      <h3 class="faq-q">What's the largest part you can print?</h3>
+      <p class="faq-a">Up to 800 × 800 × 1000 mm in a single piece on the Partemis 01, with 2.5 mm single walls and nozzles from 0.6 mm to 2.4 mm for fine to coarse detail.</p>
+    </div>
+    <div class="faq-row">
+      <h3 class="faq-q">What materials do you print?</h3>
+      <p class="faq-a">PLA and PETG for general use. ABS, ASA and TPU for engineering-grade parts that need heat resistance, UV stability or flexibility.</p>
+    </div>
+    <div class="faq-row">
+      <h3 class="faq-q">Do I need a finished CAD file?</h3>
+      <p class="faq-a">No. Send a sketch, photo or rough dimensions and we model it in-house. If you already have a file, STEP, STL and 3MF all work.</p>
+    </div>
+    <div class="faq-row">
+      <h3 class="faq-q">Is there a minimum order?</h3>
+      <p class="faq-a">No. We make one-offs and low-volume runs with no molds, tooling or minimums.</p>
+    </div>
+    <div class="faq-row">
+      <h3 class="faq-q">Where are you located, and who do you work with?</h3>
+      <p class="faq-a">Our studio is at 888 Newark Ave in Jersey City, NJ, across the Hudson from Lower Manhattan. We work with architects, designers, engineers and businesses in Jersey City, Hoboken, New York City and across New Jersey, ship across the United States, and offer studio pickup by appointment.</p>
+    </div>
+    <div class="faq-row">
+      <h3 class="faq-q">How do I start a project?</h3>
+      <p class="faq-a">Use the project form on this page to describe what you're building and upload your files, or email hello@liberti-lab.com or call 551-233-6933.</p>
     </div>
   </section>
 

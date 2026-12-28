@@ -199,7 +199,7 @@
     gap: clamp(18px, 2.4vw, 40px);
   }
   .nav a {
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -224,7 +224,7 @@
     .top { padding-inline: 12px; gap: 8px; }
     .brand img { height: 26px; }
     .nav { gap: 10px; }
-    .nav a { font-size: 11px; letter-spacing: .06em; }
+    .nav a { font-size: 15px; letter-spacing: .06em; }
     .nav .book { padding-inline: 9px; }
   }
 
@@ -269,14 +269,14 @@
     gap: 16px;
   }
   .cap-count {
-    font-size: 13px;
+    font-size: 17px;
     font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--white);
   }
   .cap-count .sep { color: rgba(255,255,255,0.5); margin: 0 3px; }
   .cap-label {
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -310,23 +310,23 @@
   /* ===== Text below the carousel ===== */
   .about { padding: clamp(64px, 9vw, 132px) clamp(24px, 4vw, 56px); }
   .about h1 { font-size: clamp(34px, 5vw, 68px); font-weight: 400; line-height: 1.06; letter-spacing: -0.015em; max-width: 20ch; }
-  .about .lead { font-size: clamp(18px, 1.7vw, 24px); line-height: 1.5; color: rgba(255,255,255,0.72); max-width: 62ch; margin-top: clamp(22px, 3vw, 36px); }
+  .about .lead { font-size: clamp(22px, calc(1.7vw + 4px), 28px); line-height: 1.5; color: rgba(255,255,255,0.72); max-width: 62ch; margin-top: clamp(22px, 3vw, 36px); }
   .about ul { list-style: none; margin-top: clamp(44px, 6vw, 80px); }
   .about li { border-top: 1px solid rgba(255,255,255,0.16); }
   .about li:last-child { border-bottom: 1px solid rgba(255,255,255,0.16); }
   .about li a { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px 24px; padding: clamp(22px, 2.6vw, 34px) 0; color: var(--white); text-decoration: none; }
   .about li a:hover .t, .about li a:focus-visible .t { color: #210FEA; }
   .about .t { font-size: clamp(22px, 2.5vw, 34px); line-height: 1.2; transition: color 0.2s; }
-  .about .d { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: rgba(255,255,255,0.72); max-width: 52ch; }
+  .about .d { font-size: clamp(20px, calc(1.3vw + 4px), 23px); line-height: 1.5; color: rgba(255,255,255,0.72); max-width: 52ch; }
   .about li.cta-row, .about li.cta-row:last-child { border-bottom: none; }
   .about li.cta-row a { padding-top: clamp(48px, 6vw, 88px); align-items: center; }
   .about li.cta-row .t { font-size: clamp(34px, 5vw, 68px); line-height: 1.06; letter-spacing: -0.015em; }
-  .about li.cta-row .d { color: var(--white); font-size: clamp(18px, 1.6vw, 24px); }
+  .about li.cta-row .d { color: var(--white); font-size: clamp(22px, calc(1.6vw + 4px), 28px); }
   .about li.cta-row a:hover .d { color: #210FEA; }
   .about li.cta-row .cta-main { display: block; }
-  .about li.cta-row .cta-sub { display: block; margin-top: 6px; font-size: clamp(14px, 1.1vw, 16px); color: rgba(255,255,255,0.6); }
+  .about li.cta-row .cta-sub { display: block; margin-top: 6px; font-size: clamp(18px, calc(1.1vw + 4px), 20px); color: rgba(255,255,255,0.6); }
   @media (max-width: 720px) { .about li a { grid-template-columns: 1fr; } }
-  .foot { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 32px clamp(24px, 4vw, 56px) 48px; font-size: 15px; color: rgba(255,255,255,0.6); }
+  .foot { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 32px clamp(24px, 4vw, 56px) 48px; font-size: 19px; color: rgba(255,255,255,0.6); }
   .foot a { color: inherit; text-decoration: none; }
   .foot a:hover { color: var(--white); }
 

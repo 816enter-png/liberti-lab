@@ -55,10 +55,10 @@
   --t-hero:  clamp(40px, 6.4vw, 88px);
   --t-open:  clamp(30px, 4.2vw, 56px);
   --t-large: clamp(26px, 3.2vw, 44px);
-  --t-lead:  clamp(21px, 2.3vw, 30px);
-  --t-body:  clamp(17px, 1.5vw, 21px);
-  --t-small: 17px;
-  --t-meta:  15px;
+  --t-lead:  clamp(25px, calc(2.3vw + 4px), 34px);
+  --t-body:  clamp(21px, calc(1.5vw + 4px), 25px);
+  --t-small: 21px;
+  --t-meta:  19px;
   --gutter: 24px;
   --pad: clamp(24px, 4vw, 56px);
 }
@@ -241,7 +241,7 @@ form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter)
 (function () {
   var root = document.documentElement, KEY = 'll-theme', saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var dark = saved ? saved === 'dark' : true; /* dark by default; toggle choice is remembered */
   function apply(d) {
     root.setAttribute('data-theme', d ? 'dark' : 'light');
     var b = document.getElementById('theme');
