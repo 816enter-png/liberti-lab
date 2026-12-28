@@ -368,6 +368,9 @@ section:first-of-type { border-top: 0; }
 .foot .foot-r { display: flex; gap: 6px 56px; justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
 .foot .foot-col { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 700px) { .foot { flex-wrap: wrap; } .foot .foot-r { justify-content: flex-start; flex-wrap: wrap; } }
+/* Hero headline on one line (G, 2026-12-28) */
+.hero h1 { max-width: none; }
+@media (min-width: 701px) { .hero h1 { white-space: nowrap; } }
 </style>
 <script>
 // Theme: set before paint so there's no flash. Honours the OS setting until the
@@ -432,7 +435,7 @@ section:first-of-type { border-top: 0; }
 
   <!-- HERO -->
   <section class="hero wrap">
-    <h1>LAB is a design and fabrication studio in Jersey City.</h1>
+    <h1>Design and Fabrication Studio.</h1>
     <p class="sub">We take an idea from first sketch to finished part — CAD, functional prototypes, and large-format 3D printing, all in one studio.</p>
     <div class="actions">
       <a class="link-arrow" href="#work">See the work →</a>
@@ -476,7 +479,7 @@ section:first-of-type { border-top: 0; }
     <div class="cap-scroll">
       <table class="cap">
         <thead>
-          <tr><th></th><th>Desktop FDM</th><th>Large-format FDM</th></tr>
+          <tr><th></th><th>Multi-material desktop FDM</th><th>Large-format FDM</th></tr>
         </thead>
         <tbody>
           <tr><th>Build volume</th><td>260 × 260 × 260 mm</td><td>800 × 800 × 1000 mm, single piece</td></tr>
@@ -650,8 +653,8 @@ section:first-of-type { border-top: 0; }
   <div class="foot-r">
     <div class="foot-col">
       <a href="/product-prototyping" style="color:inherit">Prototyping</a>
-      <a href="/product-development" style="color:inherit">Product development</a>
-      <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
+      <a href="/product-development" style="color:inherit">Product Development</a>
+      <a href="/large-format-3d-printing" style="color:inherit">Large-Format 3D Printing</a>
     </div>
     <div class="foot-col">
       <span>888 Newark Ave, Jersey City, NJ</span>

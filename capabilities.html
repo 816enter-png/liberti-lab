@@ -450,6 +450,44 @@ section:first-of-type { border-top: 0; }
 .contact-blue .rf .rf-upload { color: #fff; border-color: rgba(255,255,255,0.55); }
 .contact-blue .rf .rf-upload:hover, .contact-blue .rf .rf-upload:focus-visible { background: #fff; border-color: #fff; color: #210FEA; }
 .contact-blue .rf .rf-note { color: rgba(255,255,255,0.75); }
+/* Hero headline on one line (G, 2026-12-28) */
+.hero h1 { max-width: none; }
+@media (min-width: 701px) { .hero h1 { white-space: nowrap; } }
+/* No hairlines around the facts row (G, 2026-12-28) */
+.hero .facts { border-top: 0; }
+/* Partemis 01 as a small label over the specs (G, 2026-12-28) */
+.machine-sub { font-size: var(--t-small); color: var(--fg); margin-top: 22px; }
+.machine-sub + .machine-specs { margin-top: 4px; }
+/* Calipers fill the top; printer shot sits beside the materials (G, 2026-12-28) */
+.machine-shots { grid-template-columns: 1fr; }
+/* Calipers crop, set in _crop-editor.html: width / left / top as % of the square */
+.machine-shots figure { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.machine-shots figure img, .machine-shots figure:first-child img { position: absolute; aspect-ratio: auto; height: auto; max-width: none; object-fit: fill; transform: none;
+  width: 100%; left: 0%; top: -33.3%; }
+.mat-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(58%, 120vh)); gap: clamp(28px, 4vw, 56px); align-items: center; margin-top: clamp(48px,6vw,80px); }
+.mat-wrap .mat-list > .eyebrow { margin-top: 0 !important; }
+.mat-shot { margin: 0; }
+.mat-wrap .mat-group { grid-template-columns: 130px minmax(0, 1fr); }
+.mat-wrap .mats span { white-space: nowrap; }
+.mat-shot { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+/* Printer crop, set in _crop-editor.html: width / left / top as % of the square */
+.mat-shot img { position: absolute; display: block; height: auto; max-width: none; width: 100%; left: 0%; top: -27.5%; }
+@media (max-width: 860px) { .mat-wrap { grid-template-columns: 1fr; } }
+.mat-wrap .mat-title { margin: 0 0 14px; }
+.mat-wrap .mat-group:last-of-type { border-bottom: 0; }
+/* Spec table: grey regular values, white bold column headers (G, 2026-12-28) */
+.cap tbody td { color: var(--grey-1); font-weight: 400; }
+.cap thead th { color: var(--fg); font-weight: 400; font-size: var(--t-small); }
+.work-title { margin-bottom: clamp(28px, 4vw, 44px); }
+#what-we-do .do-row:last-of-type { border-bottom: 0; }
+#what-we-do .do-row:first-of-type { border-top: 0; }
+.cap tbody tr:last-child th, .cap tbody tr:last-child td { border-bottom: 0; }
+.contact-rows .c-row:first-child { border-top: 0; }
+.contact-rows .c-row:last-child { border-bottom: 0; }
+.fact-label .nowrap { white-space: normal; }
+@media (max-width: 700px) { .fact-label .nowrap { white-space: normal; } }
+.hero .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { .hero .facts { grid-template-columns: 1fr; } }
 </style>
 <script>
 // Theme: set before paint so there's no flash. Honours the OS setting until the
@@ -511,7 +549,7 @@ section:first-of-type { border-top: 0; }
   <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-blue">
-    <h1>LAB is a design and fabrication studio in Jersey City.</h1>
+    <h1>Design and Fabrication Studio.</h1>
     <p class="sub">We take an idea from first sketch to finished part — CAD, functional prototypes, and large-format 3D printing, all in one studio.</p>
     <div class="actions">
       <a class="link-arrow" href="#work">See the work →</a>
@@ -521,42 +559,38 @@ section:first-of-type { border-top: 0; }
     <div class="facts">
       <div>
         <div class="fact-value">Any Scale</div>
-        <div class="fact-label">Palm-size components to furniture-scale objects, printed in a single piece</div>
+        <div class="fact-label"><span class="nowrap">Palm-sized components to furniture-scale objects,</span><br>printed in a single piece.</div>
       </div>
       <div>
         <div class="fact-value">No Tooling</div>
-        <div class="fact-label">One-off and low-volume work, without molds or minimums</div>
+        <div class="fact-label">One-off and low-volume work, without molds or minimums.</div>
       </div>
       <div>
-        <div class="fact-value">End to End</div>
-        <div class="fact-label">Design, prototype and low-volume production in-house</div>
+        <div class="fact-value">End to End Development</div>
+        <div class="fact-label">Design, prototype and low-volume production in-house.</div>
       </div>
     </div>
   </section>
   <!-- CAPABILITIES -->
   <section id="capabilities" class="wrap">
-    <p class="eyebrow">Capabilities</p>
-
     <div class="machine">
       <div class="machine-shots">
-        <figure>
-          <img src="images/lab-largeformat-blur.webp" alt="Partemis 01 mid-print — the head extruding a tall translucent sculptural part" loading="lazy" />
-        </figure>
         <figure>
           <img src="images/lab-calipers.jpg" alt="Digital calipers measuring a printed wall at 2.50 mm" loading="lazy" />
         </figure>
       </div>
       <div>
-        <h3 class="machine-name">Partemis 01</h3>
-        <p class="machine-desc">Large Format Additive Manufacturing.<br>Objects at furniture scale produced in a single run — no seams, no glue-ups, no hidden joints.</p>
-        <div class="machine-specs">800 × 800 × 1000 mm · 2.5 mm solid single-pass walls</div>
+        <h3 class="machine-name">Capabilities</h3>
+        <p class="machine-desc">Large Format 3D Printing.<br>Objects at furniture scale produced in a single run — no seams, no glue-ups, no hidden joints.</p>
+        <div class="machine-sub">Partemis 01</div>
+        <div class="machine-specs">– 800 × 800 × 1000 mm build volume<br>– 2.5 mm single wall thickness<br>– Fine to coarse details, 0.6 mm to 2.4 mm nozzles<br>– Engineering-grade materials</div>
       </div>
     </div>
 
     <div class="cap-scroll">
       <table class="cap">
         <thead>
-          <tr><th></th><th>Desktop FDM</th><th>Large-format FDM</th></tr>
+          <tr><th></th><th>Multi-material desktop FDM</th><th>Large-format FDM</th></tr>
         </thead>
         <tbody>
           <tr><th>Build volume</th><td>260 × 260 × 260 mm</td><td>800 × 800 × 1000 mm, single piece</td></tr>
@@ -566,7 +600,9 @@ section:first-of-type { border-top: 0; }
       </table>
     </div>
 
-    <p class="eyebrow" style="margin-top: clamp(48px,6vw,80px)">Materials, stocked and ready to run</p>
+    <div class="mat-wrap">
+      <div class="mat-list">
+    <p class="machine-sub mat-title">Materials</p>
     <div class="mat-group">
       <div class="mat-label">General Use</div>
       <div class="mats">
@@ -582,11 +618,16 @@ section:first-of-type { border-top: 0; }
         <span>TPU <em>— flexible</em></span>
       </div>
     </div>
+      </div>
+      <figure class="mat-shot">
+        <img src="images/lab-largeformat-blur.webp" alt="Partemis 01 mid-print — the head extruding a tall translucent sculptural part" loading="lazy" />
+      </figure>
+    </div>
   </section>
 
   <!-- WORK -->
   <section id="work" class="wrap">
-    <p class="eyebrow">Work</p>
+    <h2 class="machine-name work-title">Work</h2>
     <div class="work-grid">
 
 
@@ -645,7 +686,7 @@ section:first-of-type { border-top: 0; }
   <!-- #services kept as an alias: the live home page still links to lab-rebuild.html#services -->
   <span id="services" aria-hidden="true"></span>
   <section id="what-we-do" class="wrap">
-    <p class="eyebrow">What we do</p>
+    <h2 class="machine-name work-title">What we do</h2>
 
     <div class="do-row">
       <div class="do-num">01</div>
@@ -761,8 +802,8 @@ section:first-of-type { border-top: 0; }
   <div class="foot-r">
     <div class="foot-col">
       <a href="/product-prototyping" style="color:inherit">Prototyping</a>
-      <a href="/product-development" style="color:inherit">Product development</a>
-      <a href="/large-format-3d-printing" style="color:inherit">Large-format 3D printing</a>
+      <a href="/product-development" style="color:inherit">Product Development</a>
+      <a href="/large-format-3d-printing" style="color:inherit">Large-Format 3D Printing</a>
     </div>
     <div class="foot-col">
       <span>888 Newark Ave, Jersey City, NJ</span>
