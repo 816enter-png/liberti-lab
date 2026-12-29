@@ -26,6 +26,37 @@
   });
   if (location.hash === '#request') setOpen(true, true);
 
+  // "Open form in email": same fields, opened in the visitor's mail app so they
+  // can paste screenshots and attach files directly (the free form can't take images).
+  var mail = panel.querySelector('.rf-mail');
+  if (mail) mail.addEventListener('click', function () {
+    var d = new FormData(panel);
+    var g = function (n) { return (d.get(n) || '').toString().trim(); };
+    var nda = g('nda')
+      ? 'I agree to the mutual NDA (liberti-lab.com/nda) to protect project confidentiality.'
+      : 'Mutual NDA (liberti-lab.com/nda): type YES to agree:';
+    var lines = [
+      'Name: ' + g('name'),
+      'Email: ' + g('email'),
+      'Company: ' + g('company'),
+      'Project type: ' + g('type'),
+      'Approximate size: ' + g('size'),
+      'Quantity: ' + g('qty'),
+      'Material: ' + g('material'),
+      'Files link: ' + g('link'),
+      '',
+      'Project details:',
+      g('details'),
+      '',
+      nda,
+      '',
+      'Paste images or attach files below:',
+      ''
+    ];
+    var subject = 'Project request' + (g('type') ? ': ' + g('type') : '') + (g('name') ? ' (' + g('name') + ')' : '');
+    mail.href = 'mailto:hello@liberti-lab.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  });
+
   function say(msg, isError) { note.textContent = msg; note.style.color = isError ? '#ff6b6b' : ''; }
 
   panel.addEventListener('submit', function (e) {
