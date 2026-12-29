@@ -26,16 +26,17 @@
   });
   if (location.hash === '#request') setOpen(true, true);
 
-  // "Open form in email": same fields, opened in the visitor's mail app so they
-  // can paste screenshots and attach files directly (the free form can't take images).
-  var mail = panel.querySelector('.rf-mail');
-  if (mail) mail.addEventListener('click', function () {
+  // "Open form in email" opens a Gmail compose window with the form filled in, so
+  // visitors can paste screenshots and attach files (the free form can't take images).
+  // "Copy form to email" copies the same text for any other mail app.
+  var TO = 'hello@liberti-lab.com';
+  function draft() {
     var d = new FormData(panel);
     var g = function (n) { return (d.get(n) || '').toString().trim(); };
     var nda = g('nda')
-      ? 'I agree to the mutual NDA (liberti-lab.com/nda) to protect project confidentiality.'
-      : 'Mutual NDA (liberti-lab.com/nda): type YES to agree:';
-    var lines = [
+      ? 'NDA: I agree to the mutual NDA (liberti-lab.com/nda) to protect project confidentiality. Agreed on the LAB request form, ' + new Date().toISOString() + '.'
+      : '';
+    var body = [
       'Name: ' + g('name'),
       'Email: ' + g('email'),
       'Company: ' + g('company'),
@@ -52,9 +53,41 @@
       '',
       'Paste images or attach files below:',
       ''
-    ];
+    ].join('\n');
     var subject = 'Project request' + (g('type') ? ': ' + g('type') : '') + (g('name') ? ' (' + g('name') + ')' : '');
-    mail.href = 'mailto:hello@liberti-lab.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    return { subject: subject, body: body };
+  }
+  var mail = panel.querySelector('a.rf-mail');
+  // Both email routes need the NDA box checked first, same as Send request,
+  // so every email carries the visitor's agreement line.
+  function ndaOk() {
+    var box = panel.querySelector('input[name="nda"]');
+    if (box && box.checked) return true;
+    say('Check the mutual NDA box first, so your email includes your agreement.', true);
+    if (box) box.focus();
+    return false;
+  }
+  if (mail) mail.addEventListener('click', function (e) {
+    if (!ndaOk()) { e.preventDefault(); return; }
+    var m = draft();
+    mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) +
+      '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+  });
+  var copy = panel.querySelector('.rf-copy');
+  if (copy) copy.addEventListener('click', function () {
+    if (!ndaOk()) return;
+    var m = draft();
+    var text = 'To: ' + TO + '\nSubject: ' + m.subject + '\n\n' + m.body;
+    var done = function () { say('Form copied. Paste it into a new email to ' + TO + ', add your images, and send.'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { say('Copy didn\'t work. Email ' + TO + ' directly instead.', true); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
   });
 
   function say(msg, isError) { note.textContent = msg; note.style.color = isError ? '#ff6b6b' : ''; }
