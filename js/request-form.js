@@ -34,7 +34,7 @@
     var d = new FormData(panel);
     var g = function (n) { return (d.get(n) || '').toString().trim(); };
     var nda = g('nda')
-      ? 'NDA: I agree to the mutual NDA (liberti-lab.com/nda) to protect project confidentiality. Agreed on the LAB request form, ' + new Date().toISOString() + '.'
+      ? 'NDA: I agree to the mutual NDA (liberti-lab.com/nda) to protect project confidentiality. Agreed on the LAB request form, ' + stamp() + '.'
       : '';
     var body = [
       'Name: ' + g('name'),
@@ -90,6 +90,13 @@
     else fallback();
   });
 
+  // Human-readable Eastern time for the NDA agreement line, e.g. "December 29, 2026 at 1:57 PM ET".
+  function stamp() {
+    try {
+      return new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' }) + ' ET';
+    } catch (e) { return new Date().toISOString(); }
+  }
+
   function say(msg, isError) { note.textContent = msg; note.style.color = isError ? '#ff6b6b' : ''; }
 
   panel.addEventListener('submit', function (e) {
@@ -112,7 +119,7 @@
       material: v('material'),
       files_link: v('link'),
       details: v('details'),
-      nda: v('nda') ? v('nda') + ' on ' + new Date().toISOString() : 'not agreed',
+      nda: v('nda') ? v('nda') + ' on ' + stamp() : 'not agreed',
       page: location.origin + location.pathname,
       botcheck: false
     };
