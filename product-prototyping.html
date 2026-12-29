@@ -418,7 +418,7 @@ section:first-of-type { border-top: 0; }
 }
 .rf textarea { min-height: 140px; resize: vertical; }
 .rf input:focus, .rf select:focus, .rf textarea:focus { outline: none; border-color: var(--accent); }
-.rf select option { color: #0A0A0A; }
+.rf select option { color: #0A0A0A; background: #FFFFFF; }
 .rf button {
   justify-self: start; font: inherit; font-size: var(--t-meta); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   color: #fff; background: var(--accent); border: 0; padding: 14px 26px; cursor: pointer;
@@ -753,7 +753,7 @@ section:first-of-type { border-top: 0; }
       <label>Material<input name="material" placeholder="e.g. PETG, PLA, not sure"></label>
       <div class="rf-files"><label for="rf-link">Paste the link OR upload file</label><div class="rf-files-row"><input id="rf-link" name="link" placeholder="Drive, Dropbox or WeTransfer link to CAD, sketches or photos"><a class="rf-upload" href="https://www.dropbox.com/request/ywys0i3ktushrug8z3kj" target="_blank" rel="noopener">Upload CAD</a></div></div>
       <label class="full">Project details *<textarea name="details" required placeholder="What is it, what does it need to do, and when do you need it?"></textarea></label>
-      <label class="rf-nda full"><input type="checkbox" name="nda" value="Agreed to LAB Mutual NDA (liberti-lab.com/nda)" required><span>I agree to the <a href="/nda" target="_blank" rel="noopener">mutual NDA</a>, so both sides keep this project confidential. *</span></label>
+      <label class="rf-nda full"><input type="checkbox" name="nda" value="Agreed to LAB Mutual NDA (liberti-lab.com/nda)" required><span>I agree to <a href="/nda" target="_blank" rel="noopener">mutual NDA</a> to protect project confidentiality. *</span></label>
       <button type="submit">Send request</button>
       <p class="rf-note" role="status" aria-live="polite">Goes straight to hello@liberti-lab.com.</p>
     </form>
