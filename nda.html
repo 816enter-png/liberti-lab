@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutual NDA | LAB (Liberti Additive Build)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="The mutual nondisclosure agreement that covers every project request sent to LAB (Liberti Additive Build).">
+<link rel="canonical" href="https://liberti-lab.com/nda">
+<meta property="og:title" content="Mutual NDA | LAB">
+<meta property="og:description" content="The mutual nondisclosure agreement that covers every project request sent to LAB (Liberti Additive Build).">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://liberti-lab.com/#business",
+  "name": "LAB",
+  "alternateName": "Liberti Additive Build",
+  "description": "Design + fabrication studio in Jersey City, NJ. Custom CAD, functional prototypes, and large-format 3D printing — from concept to finished part.",
+  "url": "https://liberti-lab.com",
+  "logo": "https://liberti-lab.com/images/lab-logo.png",
+  "image": "https://liberti-lab.com/images/lab-studio.jpg",
+  "telephone": "+1-551-233-6933",
+  "email": "hello@liberti-lab.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "888 Newark Ave",
+    "addressLocality": "Jersey City",
+    "addressRegion": "NJ",
+    "postalCode": "07306",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "08:00",
+    "closes": "20:00"
+  }],
+  "areaServed": [
+    { "@type": "City", "name": "Jersey City" },
+    { "@type": "City", "name": "Hoboken" },
+    { "@type": "City", "name": "New York" },
+    { "@type": "AdministrativeArea", "name": "New Jersey" }
+  ],
+  "knowsAbout": ["3D printing","Large-format FDM","Rapid prototyping","CAD modeling","Product design","Custom signage"]
+}
+</script>
+
+<style>
+#questions h3 { margin: 32px 0 12px; font-size: 22px; line-height: 1.3; }
+#questions p { max-width: 72ch; line-height: 1.6; }
+/* ===== D-DIN, self-hosted (SIL OFL) ===== */
+@font-face {
+  font-family: 'D-DIN';
+  src: url('fonts/d-din-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DIN';
+  src: url('fonts/d-din-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ===== Tokens — 7 colours, mirroring Snøhetta's restraint ===== */
+:root {
+  --fg:      #0A0A0A;   /* all primary text */
+  --bg:      #FFFFFF;
+  --grey-1:  #757575;   /* secondary: taglines, meta, year */
+  --grey-2:  #949494;   /* tertiary */
+  --stroke:  #DFDFDF;   /* hairline rules — replaces every box */
+  --area:    #F3F3F3;   /* tinted panel */
+  --accent:  #210FEA;   /* cobalt — used rarely, like Snøhetta's green */
+  --accent-ink: #210FEA; /* accent used as TEXT (hover) */
+
+  --ff: 'D-DIN',  Arial, sans-serif;
+
+  /* type scale */
+  --t-hero:  clamp(40px, 7.0vw, 92px);
+  --t-open:  clamp(30px, 4.2vw, 56px);
+  --t-large: clamp(26px, 3.2vw, 44px);
+  --t-lead:  clamp(25px, calc(2.3vw + 4px), 34px);
+  --t-body:  clamp(21px, calc(1.5vw + 4px), 25px);
+  --t-small: 21px;
+  --t-meta:  19px;
+
+  /* grid */
+  --gutter: 24px;
+  /* side margin = the landing page's header rule, so nav and content line up
+     across pages. No column cap: a cap left ~330px dead margins at 2670px.
+     Reading measures are held by per-element ch max-widths, as Snohetta does. */
+  --pad: clamp(24px, 4vw, 56px);
+}
+
+/* ===== Dark mode — the same seven tokens, inverted ===== */
+:root { color-scheme: light; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fg:      #F2F2F2;
+  --bg:      #0A0A0A;
+  --grey-1:  #9A9A9A;            /* lifted so it still reads on black */
+  --grey-2:  #828282;
+  --stroke:  rgba(255,255,255,0.16);
+  --area:    #161616;
+  --accent:  #210FEA;            /* same cobalt as light mode — white on it = 9.05:1 */
+  --accent-ink: #210FEA;         /* hover = button blue (G, 2026-12-27) */
+}
+body { transition: background-color .25s ease, color .25s ease; }
+[data-theme="dark"] .top { background: rgba(10,10,10,0.62); border-bottom-color: rgba(255,255,255,0.14); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme="dark"] .top { background: rgba(10,10,10,0.94); }
+}
+/* the logo is dark artwork — knock it out to white on black */
+[data-theme="dark"] .brand img { filter: brightness(0) invert(1); }
+
+/* ===== Mobile menu — the inline links are hidden under 760px ===== */
+.menu-btn {
+  display: none; background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--fg); width: 34px; height: 34px; place-items: center;
+}
+.menu-btn svg { width: 20px; height: 20px; display: block; }
+.menu-btn .i-close { display: none; }
+.menu-btn[aria-expanded="true"] .i-open  { display: none; }
+.menu-btn[aria-expanded="true"] .i-close { display: block; }
+.mobile-menu { display: none; }
+@media (max-width: 760px) {
+  .menu-btn { display: grid; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu:not([hidden]) { display: flex; }
+  .mobile-menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 1px solid var(--stroke);
+    padding: 0 var(--pad) 14px;
+  }
+  .mobile-menu a {
+    font-size: var(--t-body); color: var(--fg); text-decoration: none;
+    padding: 16px 0; border-top: 1px solid var(--stroke);
+  }
+  .mobile-menu a:active { color: var(--accent-ink); }
+}
+
+/* toggle button */
+.theme {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--fg); width: 34px; height: 34px;
+  display: grid; place-items: center;
+  transition: color .2s;
+}
+.theme:hover { color: var(--accent-ink); }
+.theme svg { width: 18px; height: 18px; display: block; }
+.theme .i-sun { display: none; }
+[data-theme="dark"] .theme .i-moon { display: none; }
+[data-theme="dark"] .theme .i-sun  { display: block; }
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff);
+  font-weight: 400;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ===== Header — sentence case, no bar, no frost ===== */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  padding: 22px var(--pad);
+  background: rgba(255,255,255,0.62);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+}
+/* if the browser can't blur the backdrop, fall back to near-opaque so text stays legible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top { background: rgba(255,255,255,0.94); }
+}
+.brand img { height: 34px; width: auto; }
+.nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); }
+.nav a { font-size: var(--t-small); color: var(--fg); transition: color .2s; }
+.nav a:hover { color: var(--accent-ink); }
+/* the one uppercase element besides the logo */
+.nav a.book {
+  font-size: var(--t-meta); font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; background: var(--accent);
+  padding: 11px 18px; white-space: nowrap;
+  transition: background .2s;
+}
+.nav a.book:hover { background: #3D2EF5; }
+@media (max-width: 760px) { .nav a:not(.book) { display: none; } }
+
+/* anchor targets must clear the sticky header, or the section heading
+   lands underneath it when you follow a nav link */
+section[id], span[id] { scroll-margin-top: 104px; }
+
+/* ===== Section rhythm — whitespace, not boxes ===== */
+section { padding: clamp(64px, 9vw, 132px) 0; border-top: 1px solid var(--stroke); }
+section:first-of-type { border-top: 0; }
+.eyebrow {
+  font-size: var(--t-meta);
+  color: var(--grey-1);
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+/* ===== Hero ===== */
+.hero { padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(48px, 7vw, 96px); }
+.hero h1 {
+  font-size: var(--t-hero);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  max-width: 19ch;
+}
+.hero .sub {
+  font-size: var(--t-lead);
+  color: var(--grey-1);
+  line-height: 1.38;
+  max-width: 46ch;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: clamp(32px, 4vw, 52px); }
+.link-arrow { font-size: var(--t-body); border-bottom: 1px solid var(--stroke); padding-bottom: 3px; transition: border-color .2s, color .2s; }
+.link-arrow:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+
+/* facts — hairline row, no border box */
+.facts {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-top: 28px;
+  border-top: 1px solid var(--stroke);
+}
+@media (max-width: 720px) { .facts { grid-template-columns: 1fr; gap: 28px; } }
+.fact-value { font-size: var(--t-lead); line-height: 1.15; }
+.fact-label { font-size: var(--t-small); color: var(--grey-1); margin-top: 8px; max-width: 30ch; }
+
+/* ===== Work index — image + 4 lines, hierarchy by colour only ===== */
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 72px) var(--gutter); }
+@media (max-width: 760px) { .work-grid { grid-template-columns: 1fr; } }
+.work-item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.work-item .t { font-size: var(--t-body); margin-top: 18px; }
+.work-item .m { font-size: var(--t-body); color: var(--grey-1); }
+.work-item:hover .t { color: var(--accent-ink); }
+
+/* ===== What we do — numbered editorial rows ===== */
+.do-row {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px var(--gutter);
+  padding: clamp(28px, 3.4vw, 44px) 0;
+  border-top: 1px solid var(--stroke);
+}
+.do-row:last-child { border-bottom: 1px solid var(--stroke); }
+@media (max-width: 860px) { .do-row { grid-template-columns: 48px 1fr; } .do-row .desc { grid-column: 2; } }
+.do-num { font-size: var(--t-meta); color: var(--grey-2); padding-top: .5em; }
+.do-title { font-size: var(--t-large); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.do-desc { font-size: var(--t-body); color: var(--grey-1); max-width: 46ch; }
+.do-specs { font-size: var(--t-small); color: var(--grey-2); margin-top: 14px; }
+
+/* ===== Capabilities: the machine, then the specs ===== */
+.machine {
+  display: grid;
+  /* shots grow with the page; capped by viewport HEIGHT (each 3:4 shot is
+     then <= ~80vh tall) so the pair always fits on screen on wide displays */
+  grid-template-columns: minmax(0, min(58%, 120vh)) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px); align-items: center;
+  margin-bottom: clamp(44px, 6vw, 80px);
+}
+@media (max-width: 860px) { .machine { grid-template-columns: 1fr; } }
+/* the machine, then the proof of what it puts down */
+.machine-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.machine-shots figure { margin: 0; }
+.machine figure img {
+  width: 100%;
+  /* one shared ratio so the pair bottoms out level. 3/4 is native for the
+     calipers (960x1280); the machine shot (1047x1503) gives up 7% of its
+     height, biased off the BOTTOM so the print head stays in frame. */
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.machine-shots figure:first-child img { object-position: 50% 18%; }
+@media (max-width: 460px) { .machine-shots { grid-template-columns: 1fr; gap: 20px; } }
+/* text block only - .machine-shots is a div too and must not be clamped */
+.machine > div:not(.machine-shots) { max-width: 56ch; }
+.machine-name { font-size: var(--t-large); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.machine-desc { font-size: var(--t-body); color: var(--grey-1); max-width: 44ch; margin-top: 14px; }
+.machine-specs { font-size: var(--t-small); color: var(--grey-2); margin-top: 14px; }
+
+/* ===== Capabilities — hairline table, no frame ===== */
+.cap { width: 100%; border-collapse: collapse; }
+.cap th, .cap td {
+  text-align: left; vertical-align: top;
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--stroke);
+  font-weight: 400; font-size: var(--t-small);
+}
+.cap thead th { color: var(--grey-1); font-size: var(--t-meta); padding-bottom: 14px; }
+.cap tbody th { color: var(--grey-1); width: 26%; }
+.cap-scroll { overflow-x: auto; }
+@media (max-width: 680px) { .cap { min-width: 560px; } }
+
+/* ===== Materials — two groups, hairline rows, no chips ===== */
+.mat-group {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 24px; padding: 18px 0;
+  border-top: 1px solid var(--stroke);
+}
+.mat-group:last-of-type { border-bottom: 1px solid var(--stroke); }
+@media (max-width: 680px) { .mat-group { grid-template-columns: 1fr; } }
+.mat-label { font-size: var(--t-small); color: var(--grey-1); }
+.mats { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: var(--t-body); }
+.mats span { color: var(--fg); }
+.mats em { font-style: normal; color: var(--grey-2); }
+
+/* ===== Studio ===== */
+.studio { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+.studio p + p { margin-top: 1.1em; }
+.studio .body {
+  /* same 1.5vw slope as --t-body, but a higher ceiling: at 21px the copy
+     sat in a third of its column on wide displays */
+  font-size: clamp(17px, 1.5vw, 40px); line-height: 1.4;
+  color: var(--grey-1); max-width: 52ch;
+}
+.studio figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.caption { font-size: var(--t-meta); color: var(--grey-2); margin-top: 10px; }
+
+/* ===== Contact ===== */
+.contact h2 { font-size: var(--t-open); font-weight: 400; line-height: 1.08; letter-spacing: -0.015em; max-width: 16ch; }
+.contact-rows { margin-top: clamp(36px, 5vw, 64px); }
+.c-row {
+  display: flex; flex-wrap: wrap; gap: 6px 24px;
+  padding: 18px 0; border-top: 1px solid var(--stroke);
+  font-size: var(--t-body);
+}
+.c-row:last-child { border-bottom: 1px solid var(--stroke); }
+.c-row .k { color: var(--grey-1); min-width: 120px; }
+.c-row a:hover { color: var(--accent-ink); }
+
+/* ===== Footer ===== */
+.foot {
+  display: flex; flex-wrap: wrap; gap: 10px 32px;
+  padding: 40px var(--pad) 56px;
+  font-size: var(--t-meta); color: var(--grey-1);
+  border-top: 1px solid var(--stroke);
+}
+.foot a:hover { color: var(--accent-ink); }
+
+/* Footer: copyright + privacy on the left, links and contact on the right */
+.foot { justify-content: space-between; align-items: flex-end; }
+.foot .foot-l { display: flex; flex-direction: column; gap: 6px; }
+.foot { flex-wrap: nowrap; gap: 24px 48px; }
+.foot .foot-l { flex: none; }
+.foot .foot-r { display: flex; gap: 6px 56px; justify-content: flex-end; flex: 1 1 auto; min-width: 0; }
+.foot .foot-col { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 700px) { .foot { flex-wrap: wrap; } .foot .foot-r { justify-content: flex-start; flex-wrap: wrap; } }
+</style>
+<script>
+// Theme: set before paint so there's no flash. Honours the OS setting until the
+// visitor chooses, then remembers their choice.
+(function () {
+  var root = document.documentElement, KEY = 'll-theme', saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var dark = saved ? saved === 'dark'
+                   : true; /* dark by default; toggle choice is remembered */
+  function apply(d) {
+    root.setAttribute('data-theme', d ? 'dark' : 'light');
+    var b = document.getElementById('theme');
+    if (b) {
+      b.setAttribute('aria-pressed', d ? 'true' : 'false');
+      b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  apply(dark);
+  document.addEventListener('DOMContentLoaded', function () { apply(root.getAttribute('data-theme') === 'dark'); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#theme');
+    if (!b) return;
+    var d = root.getAttribute('data-theme') !== 'dark';
+    apply(d);
+    try { localStorage.setItem(KEY, d ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+</script>
+<!-- Vercel Web Analytics + Speed Insights -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a href="/" class="brand" aria-label="LAB home"><img src="images/lab-logo.svg" alt="LAB" /></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/capabilities">What we do</a>
+    <a href="/capabilities#contact">Contact</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="/capabilities">What we do</a>
+    <a href="/capabilities#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Mutual NDA</h1>
+    <p class="sub">Every project request sent to LAB (Liberti Additive Build) is covered by this mutual nondisclosure agreement. Your ideas and files stay confidential, and so do ours.</p>
+  </section>
+  <section class="wrap" id="questions" aria-label="Mutual nondisclosure agreement">
+    <p class="eyebrow">Last updated December 29, 2026</p>
+    <div class="contact-rows">
+      <h3>The parties</h3>
+      <p>Party 1 is Nulayer LLC d/b/a Liberti Additive Build ("LAB"), represented by Geoff LaCorte, email for notices <a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a>. Party 2 is the person or company named in a project request sent to LAB through this website (the "Requesting Party"). Checking the agreement box on the request form and sending the request is the Requesting Party's electronic signature, and LAB accepts this Agreement when it receives the request.</p>
+      <h3>1. Purpose</h3>
+      <p>The parties wish to evaluate a potential design, engineering, prototyping, or fabrication engagement concerning the project described in the Requesting Party's request (the "Purpose"). This may include feasibility review, evaluation of concepts and specifications, and preparation of a proposed scope, cost estimate, and timeline. Either party may disclose information and will be the "Disclosing Party" for that information; the other will be the "Receiving Party."</p>
+      <h3>2. Confidential information</h3>
+      <p>Confidential Information means nonpublic information disclosed in connection with the Purpose, in any form, that is marked confidential or that a reasonable person would understand to be confidential from its nature or the circumstances. It includes concepts, inventions, specifications, sketches, CAD files, software, prototypes, samples, tests, manufacturing methods, process settings, supplier information, pricing, costs, business plans, and notes or analyses reflecting that information. It also includes the substance of the parties' nonpublic project discussions. Related disclosures made before the Effective Date in connection with this project are covered from the Effective Date; this does not retroactively create liability for conduct before that date.</p>
+      <h3>3. Exclusions</h3>
+      <p>Confidential Information does not include information the Receiving Party can demonstrate through reliable records: (a) is publicly available without a breach of this Agreement; (b) was lawfully known to it without a confidentiality duty before disclosure; (c) is lawfully received from another source without a confidentiality duty; or (d) is independently developed without use of the Disclosing Party's Confidential Information. A combination is not excluded merely because its individual elements are public.</p>
+      <h3>4. Use and protection</h3>
+      <p>The Receiving Party will use Confidential Information only for the Purpose, protect it with at least reasonable care and no less care than it uses for its own similar confidential information, and not disclose it except as permitted here. Neither party may publish the other's confidential designs, photographs, specifications, or project details, or use them in a portfolio or publicity, without prior written consent. The Receiving Party will promptly notify the Disclosing Party of any known unauthorized use or disclosure and reasonably cooperate to limit its effects.</p>
+      <h3>5. Permitted recipients</h3>
+      <p>Disclosure is permitted only to personnel, professional advisers, and contractors who need the information for the Purpose and are bound by written confidentiality duties at least as protective as this Agreement, or by applicable professional confidentiality duties. The Receiving Party is responsible for their compliance. Uploading Confidential Information to a public repository, public AI service, or any service permitted to train on it or disclose it to others is prohibited without the Disclosing Party's prior written consent.</p>
+      <h3>6. Required and protected disclosures</h3>
+      <p>If disclosure is required by law, subpoena, or court order, the Receiving Party may disclose only what is legally required and, where legally permitted, will give prompt notice and reasonable assistance to seek confidential treatment. Nothing here limits lawful reporting to authorities or other legally protected disclosures. Under 18 U.S.C. 1833(b), an individual is not liable under federal or state trade-secret law for a disclosure made confidentially to a government official or attorney solely to report or investigate suspected unlawful conduct, or in a court filing made under seal. In an employer-retaliation lawsuit for such reporting, an individual may disclose trade secrets to counsel and use them in the proceeding if filings containing them are sealed and further disclosure occurs only by court order.</p>
+      <h3>7. Ownership and development work</h3>
+      <p>Each party retains its existing intellectual property and all rights in the Confidential Information it discloses. This Agreement grants only the limited right to use that information for the Purpose; it transfers no ownership, patent rights, or other license. Neither party may claim, register, or file intellectual property rights based on the other's Confidential Information without written permission. Ownership of newly created designs, inventions, prototype files, deliverables, and any joint work must be addressed in a separate signed development agreement before that work begins. No assignment of development results is made by this NDA.</p>
+      <h3>8. Return and deletion</h3>
+      <p>On written request, the Receiving Party will within 15 days return or delete Confidential Information and copies under its control and confirm compliance in writing if requested. One archival copy may be retained only for legal or compliance purposes. Routine backup copies may remain until overwritten in the ordinary course, provided they are not used or restored except for legitimate recovery or compliance needs. All retained information remains subject to this Agreement.</p>
+      <h3>9. Duration</h3>
+      <p>This Agreement takes effect on the date the Requesting Party submits a request with the agreement box checked (the "Effective Date") and covers disclosures for three years, unless either party ends further disclosures by written notice. Confidentiality and restricted-use obligations continue for five years after each disclosure. For information that qualifies as a trade secret, those obligations continue for as long as it remains a trade secret under applicable law. Termination does not affect obligations for information already disclosed.</p>
+      <h3>10. No commitment or warranty</h3>
+      <p>Neither party is required to disclose information, purchase services, perform development work, or enter another agreement. Any paid review, development, prototype work, fees, milestones, ownership terms, or delivery commitments require a separate written agreement. Information is provided as is, without a warranty of accuracy or completeness. This Agreement does not create exclusivity, a partnership, an agency, or an employment relationship, and does not restrict independent work that does not use or disclose the other party's Confidential Information.</p>
+      <h3>11. Law and remedies</h3>
+      <p>New Jersey law governs, excluding conflict-of-law rules. The parties consent to exclusive jurisdiction in the state courts in Hudson County, New Jersey, or, where federal subject-matter jurisdiction exists, the United States District Court for the District of New Jersey. A party may seek appropriate injunctive relief for a threatened or actual breach, subject to applicable law and the court's discretion, in addition to other available remedies. Each party bears its own legal fees except where applicable law or a court order provides otherwise.</p>
+      <h3>12. General terms</h3>
+      <p>This Agreement is the entire agreement concerning confidentiality for the Purpose and supersedes prior discussions on that subject. Amendments must be in writing signed by both parties. Failure to enforce a provision is not a waiver. If a provision is unenforceable, the remaining provisions remain effective to the extent permitted by law. Notices may be sent to hello@liberti-lab.com and to the email address the Requesting Party gives in its request. Electronic acceptance and electronic signatures are permitted. The person who checks the agreement box represents that they have authority to bind the person or company named in the request. Either party may ask for a countersigned copy of this Agreement at any time.</p>
+      <h3>Need a signed copy?</h3>
+      <p>If your company needs a countersigned PDF or wants to use its own NDA, email <a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a> and we'll sign before you share anything.</p>
+    </div>
+  </section>
+</main>
+
+<div class="foot">
+  <div class="foot-l">
+    <span><a href="/privacy">Privacy</a></span>
+    <span>© 2026 Liberti Additive Build</span>
+  </div>
+  <div class="foot-r">
+    <div class="foot-col">
+      <a href="/product-prototyping" style="color:inherit">Prototyping</a>
+      <a href="/product-development" style="color:inherit">Product Development</a>
+      <a href="/large-format-3d-printing" style="color:inherit">Large-Format 3D Printing</a>
+    </div>
+    <div class="foot-col">
+      <span>888 Newark Ave, Jersey City, NJ</span>
+      <span><a href="tel:+15512336933">551-233-6933</a></span>
+      <span><a href="mailto:hello@liberti-lab.com">hello@liberti-lab.com</a></span>
+    </div>
+  </div>
+</div>
+
+<script>
+// Mobile menu: the inline links are display:none under 760px, so phones get this panel.
+(function () {
+  var btn = document.getElementById('menuBtn'), panel = document.getElementById('mobileMenu');
+  if (!btn || !panel) return;
+  function set(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    set(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) set(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  // if the viewport grows past the breakpoint, drop the panel
+  window.addEventListener('resize', function () { if (window.innerWidth > 760) set(false); }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -48,6 +48,7 @@
       material: v('material'),
       files_link: v('link'),
       details: v('details'),
+      nda: v('nda') ? v('nda') + ' on ' + new Date().toISOString() : 'not agreed',
       page: location.origin + location.pathname,
       botcheck: false
     };

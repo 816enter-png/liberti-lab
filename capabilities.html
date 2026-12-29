@@ -476,8 +476,14 @@ section:first-of-type { border-top: 0; }
 .rf .rf-upload { display: inline-flex; align-items: center; font-size: var(--t-meta); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   color: var(--fg); border: 1px solid var(--stroke); padding: 0 18px; height: 49.6px; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
 .rf .rf-upload:hover, .rf .rf-upload:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rf .rf-nda { flex-direction: row; align-items: flex-start; gap: 12px; line-height: 1.4; }
+.rf .rf-nda input { width: 20px; height: 20px; margin: 3px 0 0; padding: 0; flex: none; accent-color: var(--accent); }
+.rf .rf-nda a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.contact-blue .rf .rf-nda input { accent-color: #fff; }
 .rf .rf-note { grid-column: 1 / -1; font-size: var(--t-meta); color: var(--grey-2); }
-@media (max-width: 700px) { .rf { grid-template-columns: 1fr; } .contact-actions { width: 100%; } }
+.rf > * { min-width: 0; }
+.rf input, .rf select, .rf textarea { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) { .rf { grid-template-columns: minmax(0, 1fr); } .contact-actions { width: 100%; } }
 
 /* What we do: cobalt hero that runs under the clear, blurred header (G, 2026-12-27) */
 .top, [data-theme="dark"] .top { background: rgba(10,10,10,0.18); }
@@ -883,6 +889,7 @@ section:first-of-type { border-top: 0; }
       <label>Material<input name="material" placeholder="e.g. PETG, PLA, not sure"></label>
       <div class="rf-files"><label for="rf-link">Paste the link OR upload file</label><div class="rf-files-row"><input id="rf-link" name="link" placeholder="Drive, Dropbox or WeTransfer link to CAD, sketches or photos"><a class="rf-upload" href="https://www.dropbox.com/request/ywys0i3ktushrug8z3kj" target="_blank" rel="noopener">Upload CAD</a></div></div>
       <label class="full">Project details *<textarea name="details" required placeholder="What is it, what does it need to do, and when do you need it?"></textarea></label>
+      <label class="rf-nda full"><input type="checkbox" name="nda" value="Agreed to LAB Mutual NDA (liberti-lab.com/nda)" required><span>I agree to the <a href="/nda" target="_blank" rel="noopener">mutual NDA</a>, so both sides keep this project confidential. *</span></label>
       <button type="submit">Send request</button>
       <p class="rf-note" role="status" aria-live="polite">Goes straight to hello@liberti-lab.com.</p>
     </form>
