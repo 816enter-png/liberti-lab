@@ -3,6 +3,9 @@
 // service as the signage page. The <form> also has a plain HTML action, so
 // agents and no-JS browsers can submit it with a normal POST.
 (function () {
+  // Google Apps Script web app that emails a countersigned NDA PDF from
+  // hello@liberti-lab.com (business/liberti-nda-autosend). Empty = switched off.
+  var NDA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzwBH0X8tBKB8LLcB1iZTnlqwWgQnqPnDX_bNpciR2sim1Cpg60ARLMwUcJHswcbgH8rA/exec';
   var btn = document.getElementById('formBtn');
   var panel = document.getElementById('requestForm');
   if (!btn || !panel) return;
@@ -133,8 +136,23 @@
     .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, json: j }; }); })
     .then(function (res) {
       if (res.ok && res.json && res.json.success) {
+        var sentNda = false;
+        if (NDA_ENDPOINT && payload.nda !== 'not agreed') {
+          sentNda = true;
+          // text/plain + no-cors avoids a CORS preflight; the script replies to nobody.
+          fetch(NDA_ENDPOINT, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              name: payload.name, email: payload.email, company: payload.company,
+              project_type: payload.project_type, details: payload.details,
+              page: payload.page, nda: true, botcheck: ''
+            })
+          }).catch(function () {});
+        }
         panel.reset();
-        say('Thanks. Your request is in, and we\'ll be in touch at the email you gave.');
+        say('Thanks. Your request is in, and we\'ll be in touch at the email you gave.' +
+          (sentNda ? ' Your countersigned mutual NDA is on its way to your inbox.' : ''));
       } else { throw new Error('send failed'); }
     })
     .catch(function () {
